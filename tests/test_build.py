@@ -192,8 +192,18 @@ class BuildTests(unittest.TestCase):
                  'ボトムス', 'グローブ', 'シューズ', 'ネックレス',
                  'イヤリング×2', 'リング×2', 'マント', 'ブレスレット']
         data = (ROOT / 'content/gear-chanter.md').read_text(encoding='utf-8')
-        table = data.split('| 部位 | 必須2 | 残り1つ目 | 残り2つ目 |', 1)[1].split('\n\n', 1)[0].split('\n', 2)[-1]
+        table = data.split('| 部位 | 先に狙う2枠 | 火力・使い勝手 | 命中・耐久・PvP |', 1)[1].split('\n\n', 1)[0].split('\n', 2)[-1]
         self.assertEqual(re.findall(r'^\| ([^|]+?) \|', table, re.MULTILINE), slots)
+        rows = [line.strip('| ').split(' | ') for line in table.splitlines() if line.startswith('| ')]
+        for part, required, offense, utility in rows:
+            if part == 'ブレスレット':
+                continue
+            with self.subTest(part=part):
+                options = set((offense + '／' + utility).split('／'))
+                self.assertGreaterEqual(len(options), 3)
+                self.assertTrue(options.isdisjoint(required.strip('*').split('・')))
+        self.assertIn('候補から2つ', data)
+        self.assertNotIn('残り1つ目', data)
         for guide in (ROOT / 'content').glob('gear-*.md'):
             self.assertNotIn('| 部位 | ① | ② | ③ | ④ |', guide.read_text(encoding='utf-8'))
 
