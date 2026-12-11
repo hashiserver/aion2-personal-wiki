@@ -36,5 +36,6 @@ class SiteStructureTests(unittest.TestCase):
         self.assertIn('href="/builds/" aria-current="location"', self.page('stigma'))
         self.assertIn('href="/pets/" aria-current="location"', self.page('pet-insight'))
         self.assertIn('href="/pet-insight/"', self.page('pets'))
-        self.assertIn('<details class="class-switcher"', self.page('gear/chanter'))
+        self.assertNotIn('他クラス・全体方針', self.page('gear/chanter'))
+        self.assertIn('href="/gear/transfer/"', self.page('gear/chanter'))
         self.assertIn('aion2-pet-completed-v1', (ROOT / 'assets/pets.js').read_text())

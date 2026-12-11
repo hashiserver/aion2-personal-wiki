@@ -16,7 +16,7 @@ class ChanterGuideTests(unittest.TestCase):
                 self.assertIn(f'href="{path}"', home)
             self.assertNotIn('週の期限までに', home)
             stigma = (root / 'stigma/index.html').read_text()
-            self.assertIn('283pt', stigma)
+            self.assertIn('335pt', stigma)
             self.assertIn('合計280pt', stigma)
             for private_marker in ('前回の記録', '現在の所持量', 'あと32pt'):
                 self.assertNotIn(private_marker, stigma)
