@@ -19,6 +19,12 @@ SECTION_PAGES = {
     'pets': [('pets', '購入チェック'), ('pet-insight', '種族理解度')],
     'updates': [('updates', '最新まとめ'), ('events', 'イベント'), ('daily', '日課・週課')],
 }
+BUILD_MODES = {
+    'builds': ('DPS', 'DPS', 'dps'),
+    'builds/healing': ('回復寄り', '安定・回復寄り', '安定回復寄り'),
+    'builds/pvp': ('PvP', 'PvP', 'pvp'),
+}
+BUILD_TOPICS = (('stigma', 'スティグマ5枠'), ('skills', 'スキル特化'), ('titles', '称号'))
 REFERENCE_NAV = [('', '日課・週課'), ('progression', 'IL育成'), ('duty', '任務・指令'), ('events', 'イベント'), ('gear', '装備厳選'), ('pets', 'ペット購入'), ('links', 'リンク集')]
 MARKER = re.compile(r'\[\[source:([a-z0-9-]+)\]\]')
 
@@ -51,6 +57,8 @@ def canonical_link(slug: str, ref: str, known_slugs: set[str]) -> str:
 
 
 def section_parent(slug: str) -> str:
+    if slug in BUILD_MODES:
+        return 'builds'
     if slug.startswith('gear/'):
         return 'gear/chanter'
     if slug == 'gear':
@@ -74,7 +82,9 @@ def navigation(slug: str, known_slugs: set[str]) -> str:
 
 
 def section_navigation(slug: str, known: set[str]) -> str:
-    pages = SECTION_PAGES.get(section_parent(slug), [])
+    is_preset = slug in BUILD_MODES and 'builds/healing' in known
+    pages = ([(route, mode[0]) for route, mode in BUILD_MODES.items()] if is_preset
+             else SECTION_PAGES.get(section_parent(slug), []))
     links = []
     for route, label in pages:
         if route not in known:
@@ -83,7 +93,8 @@ def section_navigation(slug: str, known: set[str]) -> str:
         links.append(f'<li><a href="{relative_link(slug, route)}"{current}>{html.escape(label)}</a></li>')
     if len(links) < 2:
         return ''
-    return '<nav class="section-switch" aria-label="同じカテゴリのページ"><ul>' + ''.join(links) + '</ul></nav>'
+    label = '構成を切り替える' if is_preset else '同じカテゴリのページ'
+    return f'<nav class="section-switch" aria-label="{label}"><ul>' + ''.join(links) + '</ul></nav>'
 
 
 def breadcrumbs(slug: str, title: str, known: set[str]) -> str:
@@ -171,6 +182,28 @@ def render_tables(body: str, gear_class: bool, skills: bool = False) -> str:
     return re.sub(r'<table>.*?</table>', wrap, body, flags=re.DOTALL)
 
 
+def render_build_mode(slug: str, articles: dict[str, str]) -> str:
+    """Reuse the same source sections as the cross-mode reference pages."""
+    _, heading, anchor = BUILD_MODES[slug]
+    sections = []
+    for topic, label in BUILD_TOPICS:
+        start = re.search(r'^## ' + re.escape(heading) + r'[ 	]*$', articles[topic], re.MULTILINE)
+        if not start:
+            raise ValueError(f'Missing build section: {topic}/{heading}')
+        content = re.split(r'^## ', articles[topic][start.end():], maxsplit=1, flags=re.MULTILINE)[0].strip()
+        if topic == 'titles':
+            content = content.removesuffix('[用途別ビルドへ戻る](/builds/)').rstrip()
+        rendered = str(markdown2.markdown(content, extras=['tables'], safe_mode='escape'))
+        for target, _ in BUILD_TOPICS:
+            rendered = rendered.replace(f'href="/{target}/#{anchor}"', f'href="#preset-{target}"')
+        rendered = render_tables(rendered, False, skills=topic == 'skills')
+        note = '<p>装備とアルカナ補正を含めた合計Lvで選びます。</p>' if topic == 'skills' else ''
+        sections.append(f'<section class="preset-reference preset-{topic}" aria-labelledby="preset-{topic}">'
+                        f'<h2 id="preset-{topic}">{label}</h2>{note}{rendered}'
+                        f'<p><a href="/{topic}/#{anchor}">{label}の個別ページ</a></p></section>')
+    return ''.join(sections)
+
+
 def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
     sources = json.loads(sources_path.read_text(encoding='utf-8'))
     for sid, s in sources.items():
@@ -183,6 +216,18 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             if field not in s:
                 raise ValueError(f'missing source field {field}: {sid}')
     articles = [load_article(p) for p in sorted(content_dir.rglob('*.md'))]
+    by_route = {meta['slug']: (meta, body) for meta, body in articles}
+    if 'builds' in by_route and by_route['builds'][0].get('layout') == 'guide-builds':
+        preset_meta, intro = by_route['builds']
+        references = [by_route[route][0] for route, _ in BUILD_TOPICS]
+        preset_meta['source_ids'] = list(dict.fromkeys(
+            preset_meta['source_ids'] + [sid for ref in references for sid in ref['source_ids']]))
+        for route, (_, mode, _) in BUILD_MODES.items():
+            meta = preset_meta if route == 'builds' else preset_meta.copy()
+            meta.update(slug=route, title=f'チャンターのビルド｜{mode}')
+            if route != 'builds':
+                articles.append((meta, intro))
+    article_bodies = {meta['slug']: body for meta, body in articles}
     known = set()
     for meta, body in articles:
         slug = meta['slug']
@@ -228,7 +273,6 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
     for meta, body in articles:
         slug = meta['slug']
         body_html = str(markdown2.markdown(body, extras=['tables', 'header-ids'], safe_mode='escape'))
-        body_html = MARKER.sub(lambda m: f'<a class="tag source-tag" href="#source-{m[1]}" title="{html.escape(sources[m[1]]["region"] + " / " + sources[m[1]]["scope"], quote=True)}">{html.escape(sources[m[1]]["tag"])}</a>', body_html)
         gear_class = any(slug == f'gear/{key}' for key, _ in GEAR_CLASSES)
         body_html = render_tables(body_html, gear_class, skills=slug == 'skills')
         layout = meta.get('layout')
@@ -236,6 +280,9 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
         if layout in ('guide-home', 'guide-builds'):
             partial = 'home.html' if layout == 'guide-home' else 'builds.html'
             body_html += (ROOT / 'templates' / partial).read_text(encoding='utf-8')
+            if layout == 'guide-builds':
+                body_html += render_build_mode(slug, article_bodies)
+        body_html = MARKER.sub(lambda m: f'<a class="tag source-tag" href="#source-{m[1]}" title="{html.escape(sources[m[1]]["region"] + " / " + sources[m[1]]["scope"], quote=True)}">{html.escape(sources[m[1]]["tag"])}</a>', body_html)
         if is_portal:
             portal_data = json.loads((ROOT / 'data/portal.json').read_text(encoding='utf-8'))
             if layout in ('portal', 'events') and portal_data['checked_at'] != meta['checked_at']:

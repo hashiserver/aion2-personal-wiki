@@ -312,3 +312,14 @@ main{max-width:1088px;margin:auto;padding:1.7rem 1.5rem 0}
   .breadcrumbs li { font-size:.78rem; }
 }
 @media print { .breadcrumbs,.section-switch,.gear-tools { display:none; } }
+
+/* Preset routes are link-based: switching and bookmarks work without JS. */
+.section-switch[aria-label="構成を切り替える"] a { padding-inline:clamp(.65rem,3vw,1.2rem); }
+.preset-toc ul { display:flex; flex-wrap:wrap; column-gap:1rem; list-style:none; padding:0; }
+.preset-toc a { min-block-size:44px; }
+.preset-reference { margin-block:1.15rem 1.65rem; }
+.preset-reference h2 { scroll-margin-block-start:1rem; }
+.preset-reference .table-scroll { background:var(--paper); }
+.preset-skills table { min-inline-size:33rem; }
+.preset-skills tr>:first-child { position:sticky; inset-inline-start:0; min-inline-size:7rem; box-shadow:1px 0 0 var(--line); }
+.preset-skills tbody th[scope="row"] { background:var(--paper); }
