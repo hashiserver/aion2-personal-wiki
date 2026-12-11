@@ -13,9 +13,9 @@ from portal import render_portal, render_links, render_events
 from pets import render_pet_tracker
 
 ROOT = Path(__file__).resolve().parent
-GUIDE_NAV = [('gear/chanter', '装備'), ('builds', 'ビルド'), ('pets', 'ペット'), ('updates', '更新情報')]
+GUIDE_NAV = [('gear/chanter', '装備'), ('builds', 'ビルド'), ('pets', 'ペット'), ('exchanges', '交換優先')]
 SECTION_PAGES = {
-    'builds': [('builds', '用途から選ぶ'), ('stigma', 'スティグマ5枠'), ('skills', 'スキル特化')],
+    'builds': [('builds', '用途から選ぶ'), ('stigma', 'スティグマ5枠'), ('skills', 'スキル特化'), ('titles', '称号')],
     'pets': [('pets', '購入チェック'), ('pet-insight', '種族理解度')],
     'updates': [('updates', '最新まとめ'), ('events', 'イベント'), ('daily', '日課・週課')],
 }
@@ -90,9 +90,9 @@ def breadcrumbs(slug: str, title: str, known: set[str]) -> str:
     if not slug or 'builds' not in known:
         return ''
     items = '<li><a href="/">ホーム</a></li>'
-    parent = 'gear' if slug.startswith('gear/') else section_parent(slug) if slug != 'gear' else ''
+    parent = 'gear' if slug.startswith('gear/') and slug != 'gear/chanter' else section_parent(slug) if slug != 'gear' else ''
     if parent and parent != slug and parent in known:
-        label = '全クラスの装備' if parent == 'gear' else dict(GUIDE_NAV)[parent]
+        label = '全クラスの装備' if parent == 'gear' else dict(GUIDE_NAV).get(parent, '更新情報')
         items += f'<li><a href="{relative_link(slug, parent)}">{html.escape(label)}</a></li>'
     items += f'<li><a href="{relative_link(slug, slug)}" aria-current="page">{html.escape(title)}</a></li>'
     return '<nav class="breadcrumbs" aria-label="現在の位置"><ol>' + items + '</ol></nav>'
@@ -125,8 +125,7 @@ def gear_subnavigation(slug: str, known_slugs: set[str]) -> str:
              '<div class="gear-subnav-links">' + ''.join(links) + '</div></nav>')
     if slug == 'gear/chanter' and 'builds' in known_slugs:
         transfer = '<a href="/gear/transfer/">強化・継承</a>' if 'gear/transfer' in known_slugs else ''
-        return (f'<div class="gear-tools">{transfer}<details class="class-switcher">'
-                '<summary>他クラス・全体方針</summary>' + panel + '</details></div>')
+        return f'<div class="gear-tools">{transfer}</div>' if transfer else ''
     return panel
 
 
@@ -303,4 +302,3 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
 if __name__ == '__main__':
     build_site(ROOT / 'content', ROOT / 'data/sources.json', ROOT / 'dist')
     print(f'Built {len(list((ROOT / "dist").rglob("index.html")))} pages in dist/')
-
