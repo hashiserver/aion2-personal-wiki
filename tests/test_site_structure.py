@@ -25,11 +25,28 @@ class SiteStructureTests(unittest.TestCase):
         self.assertLess(home.index('class="start-grid"'), home.index('class="reference-grid"'))
         self.assertNotIn('<script defer', home)
 
-    def test_build_hub_reaches_all_role_sections(self):
-        builds = self.page('builds')
-        for page in ('stigma', 'skills'):
-            for role in ('dps', '安定回復寄り', 'pvp'):
-                self.assertIn(f'href="/{page}/#{role}"', builds)
+    def test_build_mode_switches_all_three_references_together(self):
+        presets = (
+            ('builds', 'dps', 'ああ、着る服がない'),
+            ('builds/healing', '安定回復寄り', '古代都市ルーの廃墟'),
+            ('builds/pvp', 'pvp', '白い翼を踏んでいる'),
+        )
+        for route, anchor, title in presets:
+            with self.subTest(route=route):
+                page = self.page(route)
+                switch = page.split('aria-label="構成を切り替える"><ul>', 1)[1].split('</nav>', 1)[0]
+                self.assertEqual(switch.count('aria-current="page"'), 1)
+                self.assertIn(f'href="/{route}/" aria-current="page"', switch)
+                for mode, _, _ in presets:
+                    self.assertIn(f'href="/{mode}/"', switch)
+                for topic in ('stigma', 'skills', 'titles'):
+                    self.assertIn(f'id="preset-{topic}"', page)
+                    self.assertIn(f'href="/{topic}/#{anchor}"', page)
+                self.assertIn(title, page)
+                self.assertIn('<th scope="row">岩撃砕</th>', page)
+                if route != 'builds/pvp':
+                    self.assertNotIn('白い翼を踏んでいる', page)
+                self.assertNotIn('<script defer', page)
         self.assertEqual(check_site(self.root), [])
 
     def test_section_cues_and_existing_pet_storage(self):
