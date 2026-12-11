@@ -637,5 +637,23 @@
     "scope": "ベルテロンとアルトガルドの討伐対象、精鋭ガーディット・精鋭ニュートの掲載地点を照合。",
     "published_at": null,
     "checked_at": "2026-11-19"
+  },
+  "global-patch-2026-11-25-official": {
+    "title": "AION2 Global公式：11月25日アップデート",
+    "url": "https://store.steampowered.com/news/app/3393110/view/675138605143818271?l=thai",
+    "tag": "Global公式",
+    "region": "Global版・Asiaを含む",
+    "scope": "超越週間報酬、5枠スティグマ、チャンター特化の変更。",
+    "checked_at": "2026-12-11",
+    "published_at": "2026-11-25"
+  },
+  "japan-winter-2026-12-02": {
+    "title": "NCジャパン：12月2日の冬イベント",
+    "url": "https://prtimes.jp/main/html/rd/p/000003117.000001868.html",
+    "tag": "日本運営告知",
+    "region": "Global版・日本向け",
+    "scope": "遠征・超越のキューブ開封上限と冬イベント期間。",
+    "checked_at": "2026-12-11",
+    "published_at": "2026-12-03"
   }
 }

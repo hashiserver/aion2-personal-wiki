@@ -188,11 +188,11 @@ class BuildTests(unittest.TestCase):
             self.assertIn(f'[{name}](/gear/{slug}/)', overview)
 
     def test_chanter_asia_table_preserves_all_thirteen_slots(self):
-        slots = ['武器', 'ガーダー', 'ヘルム', 'ショルダー', 'トップス',
-                 'グローブ', 'ボトムス', 'シューズ', 'マント',
-                 'ネックレス', 'イヤリング×2', 'リング×2', 'ブレスレット']
+        slots = ['武器（ワンド）', 'ガーダー', 'ヘルム', 'ショルダー', 'トップス',
+                 'ボトムス', 'グローブ', 'シューズ', 'ネックレス',
+                 'イヤリング×2', 'リング×2', 'マント', 'ブレスレット']
         data = (ROOT / 'content/gear-chanter.md').read_text(encoding='utf-8')
-        table = data.split('| 部位 | 優先 | 妥協候補 |', 1)[1].split('\n\n', 1)[0]
+        table = data.split('| 部位 | 必須2 | 残り1つ目 | 残り2つ目 |', 1)[1].split('\n\n', 1)[0].split('\n', 2)[-1]
         self.assertEqual(re.findall(r'^\| ([^|]+?) \|', table, re.MULTILINE), slots)
         for guide in (ROOT / 'content').glob('gear-*.md'):
             self.assertNotIn('| 部位 | ① | ② | ③ | ④ |', guide.read_text(encoding='utf-8'))

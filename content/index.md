@@ -1,7 +1,22 @@
-{"slug":"","title":"日課・週課","checked_at":"2026-11-19","source_ids":["attendance-official","launch-rewards-current","duty-reward-guide","reward-nightmare","official-expedition","global-routine-2026-11-16","reward-daily","global-patch-2026-11-11-official","command-scroll-field","command-scroll-abyss","reward-ordeal","official-abyss","official-season","routine-data-current","global-boss-list","exchange-festival","exchange-abyss","exchange-season","global-patch-2026-11-18-official"],"layout":"portal"}
+{"slug":"","title":"チャンター育成Wiki","checked_at":"2026-12-11","source_ids":[]}
 
-## Asia向けの更新
+Global版・Asiaのチャンター用。装備を更新するときや、DPS・回復寄り・PvPを切り替えるときに使える早見表です。
 
-- 11/18からルドラ［簡単］が追加。必要ILは2,800です。[[source:global-patch-2026-11-18-official]]
-- 超越の週間シーズンミッションでは、調律石（唯一）（刻印）が週最大3個手に入ります。[[source:global-patch-2026-11-11-official]]
-- [Asiaのイベント・受取期限](/events/)と[IL別の育成目標](/progression/)を確認できます。
+## 装備を更新するとき
+
+- [装備厳選｜必須2つ＋妥協枠](/gear/chanter/)：部位ごとに、残すオプションとスキルLvを判断。
+- [アルカナ厳選](/gear/chanter/#アルカナ厳選)：活力・魔力と部位ごとの付与を確認。
+- [スキル特化｜Lv16・20](/skills/)：DPS・安定（回復寄り）・PvPの番号を確認。
+
+## 構成を変えるとき
+
+- [スティグマ｜5枠の配分](/stigma/)：3構成のおすすめと、振り直し不要の共通配分を比較。
+
+## ペットを進めるとき
+
+- [ペット購入リスト](/pets/)：購入優先度と、ブラウザ内に保存したチェックを確認。
+- [種族理解度の厳選](/pet-insight/)：特殊の枠別候補とロック順を確認。
+
+[日課・週課](/daily/)｜[イベントの記録](/events/)｜[従来の装備ガイド](/gear/)｜[リンク集](/links/)
+
+[12/11時点のGlobal・Asia更新まとめ](/updates/)：週課の調律石、冬イベントとシーズン2の予定。
