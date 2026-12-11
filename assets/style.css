@@ -227,3 +227,14 @@ main{max-width:1088px;margin:auto;padding:1.7rem 1.5rem 0}
 .event-notices{margin:.4rem 0}
 .event-notices a{display:inline-flex;align-items:center;min-height:44px}
 .deadline-panel .deadline-warning{font-weight:700}
+
+/* Guide pages keep comparison columns readable on a phone. */
+:is(.page-skills,.page-stigma,.page-pet-insight) main>h2{margin-block-start:1.5rem;scroll-margin-block-start:1rem}
+.page-skills .table-scroll table{min-inline-size:33rem}
+.page-skills .table-scroll tr>:first-child{position:sticky;inset-inline-start:0;min-inline-size:7rem;background:var(--paper);box-shadow:1px 0 0 var(--line)}
+.page-skills .table-scroll thead tr>:first-child{background:var(--soft)}
+:is(.page-stigma,.page-pet-insight) .table-scroll{background:var(--paper)}
+
+.page-home main>h2+ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.7rem;list-style:none;padding:0}
+.page-home main>h2+ul li{margin:0;padding:.8rem;background:var(--paper);border:1px solid var(--line);border-radius:.55rem}
+.page-home main>h2+ul li>a:first-child{display:block;width:fit-content;font-weight:700;line-height:1.4;margin-block-end:.2rem}
