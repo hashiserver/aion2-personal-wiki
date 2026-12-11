@@ -13,7 +13,8 @@ from portal import render_portal, render_links, render_events
 from pets import render_pet_tracker
 
 ROOT = Path(__file__).resolve().parent
-NAV = [('', '日課・週課'), ('progression', 'IL育成'), ('duty', '任務・指令'), ('events', 'イベント'), ('gear', '装備厳選'), ('pets', 'ペット購入'), ('links', 'リンク集')]
+GUIDE_NAV = [('', 'ホーム'), ('gear/chanter', '装備厳選'), ('stigma', 'スティグマ'), ('skills', 'スキル'), ('pets', 'ペット'), ('updates', '最新情報')]
+REFERENCE_NAV = [('', '日課・週課'), ('progression', 'IL育成'), ('duty', '任務・指令'), ('events', 'イベント'), ('gear', '装備厳選'), ('pets', 'ペット購入'), ('links', 'リンク集')]
 MARKER = re.compile(r'\[\[source:([a-z0-9-]+)\]\]')
 
 
@@ -46,7 +47,7 @@ def canonical_link(slug: str, ref: str, known_slugs: set[str]) -> str:
 
 def navigation(slug: str, known_slugs: set[str]) -> str:
     items = []
-    for target, title in NAV:
+    for target, title in (GUIDE_NAV if 'stigma' in known_slugs else REFERENCE_NAV):
         if target not in known_slugs:
             continue
         current = ''
