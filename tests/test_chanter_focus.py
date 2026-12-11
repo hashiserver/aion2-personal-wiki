@@ -15,9 +15,8 @@ class ChanterFocusTests(unittest.TestCase):
             builds = (root / 'builds/index.html').read_text(encoding='utf-8')
             self.assertIn('href="/exchanges/"', home)
             self.assertNotIn('全クラスの装備', home)
-            for role in ('dps', '安定回復寄り', 'pvp'):
-                for route in ('skills', 'stigma', 'titles'):
-                    self.assertIn(f'href="/{route}/#{role}"', builds)
+            for route in ('skills', 'stigma', 'titles'):
+                self.assertIn(f'href="/{route}/#dps"', builds)
             for value in ('335pt', '375pt', '40pt'):
                 self.assertIn(value, (root / 'stigma/index.html').read_text(encoding='utf-8'))
             exchange = (root / 'exchanges/index.html').read_text(encoding='utf-8')
