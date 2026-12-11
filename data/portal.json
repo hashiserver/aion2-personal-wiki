@@ -1,6 +1,18 @@
 {
-  "checked_at": "2026-11-19",
+  "checked_at": "2026-12-11",
   "events": [
+    {
+      "source_id": "japan-winter-2026-12-02",
+      "category": "期間限定",
+      "title": "遠征・超越の報酬キューブ開封数増加",
+      "starts_on": "2026-12-02",
+      "ends_on": "2026-12-16",
+      "period": "12/2定期メンテナンス後〜12/16定期メンテナンス前",
+      "description": "対象の報酬キューブは、メンバーシップなしで1→2回、ありで2→3回開封可能。",
+      "deadline": "対象外の探索キューブ・聖域キューブには適用されない。終了時刻はAsiaの公式メンテナンス告知を確認。",
+      "short_end": "12/16 定期メンテナンス前",
+      "coverage": "asia"
+    },
     {
       "source_id": "global-patch-2026-11-18-official",
       "category": "アップデート",
@@ -212,8 +224,8 @@
     },
     {
       "title": "超越の週間シーズンミッション",
-      "description": "「超越した者たちの歩み」STEP1〜3で調律石（唯一）（刻印）を週最大3個受取。",
-      "source_id": "global-patch-2026-11-11-official"
+      "description": "「超越した者たちの歩み」STEP1〜3で調律石（唯一）（刻印）を各4個、週最大12個受取。",
+      "source_id": "global-patch-2026-11-25-official"
     },
     {
       "title": "通常マップの指令書（Lv45〜）",
