@@ -191,7 +191,11 @@ def render_build_mode(slug: str, articles: dict[str, str]) -> str:
         if not start:
             raise ValueError(f'Missing build section: {topic}/{heading}')
         content = re.split(r'^## ', articles[topic][start.end():], maxsplit=1, flags=re.MULTILINE)[0].strip()
+        if topic == 'titles':
+            content = content.removesuffix('[用途別ビルドへ戻る](/builds/)').rstrip()
         rendered = str(markdown2.markdown(content, extras=['tables'], safe_mode='escape'))
+        for target, _ in BUILD_TOPICS:
+            rendered = rendered.replace(f'href="/{target}/#{anchor}"', f'href="#preset-{target}"')
         rendered = render_tables(rendered, False, skills=topic == 'skills')
         note = '<p>装備とアルカナ補正を含めた合計Lvで選びます。</p>' if topic == 'skills' else ''
         sections.append(f'<section class="preset-reference preset-{topic}" aria-labelledby="preset-{topic}">'
