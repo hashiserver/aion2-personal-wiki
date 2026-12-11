@@ -13,7 +13,12 @@ from portal import render_portal, render_links, render_events
 from pets import render_pet_tracker
 
 ROOT = Path(__file__).resolve().parent
-GUIDE_NAV = [('', 'ホーム'), ('gear/chanter', '装備厳選'), ('stigma', 'スティグマ'), ('skills', 'スキル'), ('pets', 'ペット'), ('updates', '最新情報')]
+GUIDE_NAV = [('gear/chanter', '装備'), ('builds', 'ビルド'), ('pets', 'ペット'), ('updates', '更新情報')]
+SECTION_PAGES = {
+    'builds': [('builds', '用途から選ぶ'), ('stigma', 'スティグマ5枠'), ('skills', 'スキル特化')],
+    'pets': [('pets', '購入チェック'), ('pet-insight', '種族理解度')],
+    'updates': [('updates', '最新まとめ'), ('events', 'イベント'), ('daily', '日課・週課')],
+}
 REFERENCE_NAV = [('', '日課・週課'), ('progression', 'IL育成'), ('duty', '任務・指令'), ('events', 'イベント'), ('gear', '装備厳選'), ('pets', 'ペット購入'), ('links', 'リンク集')]
 MARKER = re.compile(r'\[\[source:([a-z0-9-]+)\]\]')
 
@@ -45,18 +50,52 @@ def canonical_link(slug: str, ref: str, known_slugs: set[str]) -> str:
     return urlunsplit(('', '', relative_link(slug, target), url.query, url.fragment))
 
 
+def section_parent(slug: str) -> str:
+    if slug.startswith('gear/'):
+        return 'gear/chanter'
+    if slug == 'gear':
+        return 'gear/chanter'
+    return next((parent for parent, pages in SECTION_PAGES.items()
+                 if any(route == slug for route, _ in pages)), '')
+
+
 def navigation(slug: str, known_slugs: set[str]) -> str:
     items = []
-    for target, title in (GUIDE_NAV if 'stigma' in known_slugs else REFERENCE_NAV):
+    for target, title in (GUIDE_NAV if 'builds' in known_slugs else REFERENCE_NAV):
         if target not in known_slugs:
             continue
         current = ''
         if target == slug:
             current = ' aria-current="page"'
-        elif target and slug.startswith(target + '/'):
+        elif target and (slug.startswith(target + '/') or section_parent(slug) == target):
             current = ' aria-current="location"'
         items.append(f'<li><a href="{relative_link(slug, target)}"{current}>{html.escape(title)}</a></li>')
     return '<ul>' + ''.join(items) + '</ul>'
+
+
+def section_navigation(slug: str, known: set[str]) -> str:
+    pages = SECTION_PAGES.get(section_parent(slug), [])
+    links = []
+    for route, label in pages:
+        if route not in known:
+            continue
+        current = ' aria-current="page"' if route == slug else ''
+        links.append(f'<li><a href="{relative_link(slug, route)}"{current}>{html.escape(label)}</a></li>')
+    if len(links) < 2:
+        return ''
+    return '<nav class="section-switch" aria-label="同じカテゴリのページ"><ul>' + ''.join(links) + '</ul></nav>'
+
+
+def breadcrumbs(slug: str, title: str, known: set[str]) -> str:
+    if not slug or 'builds' not in known:
+        return ''
+    items = '<li><a href="/">ホーム</a></li>'
+    parent = 'gear' if slug.startswith('gear/') else section_parent(slug) if slug != 'gear' else ''
+    if parent and parent != slug and parent in known:
+        label = '全クラスの装備' if parent == 'gear' else dict(GUIDE_NAV)[parent]
+        items += f'<li><a href="{relative_link(slug, parent)}">{html.escape(label)}</a></li>'
+    items += f'<li><a href="{relative_link(slug, slug)}" aria-current="page">{html.escape(title)}</a></li>'
+    return '<nav class="breadcrumbs" aria-label="現在の位置"><ol>' + items + '</ol></nav>'
 
 
 GEAR_CLASSES = [
@@ -82,8 +121,13 @@ def gear_subnavigation(slug: str, known_slugs: set[str]) -> str:
             continue
         selected = ' aria-current="page"' if target == slug else ''
         links.append(f'<a href="{relative_link(slug, target)}"{selected}>{html.escape(label)}</a>')
-    return ('<nav class="gear-subnav" aria-label="装備厳選：クラス切り替え">'
-            '<div class="gear-subnav-links">' + ''.join(links) + '</div></nav>')
+    panel = ('<nav class="gear-subnav" aria-label="装備厳選：クラス切り替え">'
+             '<div class="gear-subnav-links">' + ''.join(links) + '</div></nav>')
+    if slug == 'gear/chanter' and 'builds' in known_slugs:
+        transfer = '<a href="/gear/transfer/">強化・継承</a>' if 'gear/transfer' in known_slugs else ''
+        return (f'<div class="gear-tools">{transfer}<details class="class-switcher">'
+                '<summary>他クラス・全体方針</summary>' + panel + '</details></div>')
+    return panel
 
 
 def render_sources(ids: list[str], sources: dict) -> str:
@@ -99,7 +143,7 @@ def render_sources(ids: list[str], sources: dict) -> str:
     return '<details class="sources"><summary>情報源・確認した範囲（' + str(len(ids)) + '件）</summary><ul>' + ''.join(rows) + '</ul></details>' if ids else ''
 
 
-def render_tables(body: str, gear_class: bool) -> str:
+def render_tables(body: str, gear_class: bool, skills: bool = False) -> str:
     def wrap(match):
         table = match[0]
         headers = re.findall(r'<th>(.*?)</th>', table)
@@ -119,6 +163,10 @@ def render_tables(body: str, gear_class: bool) -> str:
             title = 'Asia向けの魂刻印厳選候補'
             table = table.replace('<table role="table">', f'<table role="table" aria-label="{title}">')
             return f'<div class="table-scroll gear-options" tabindex="0" role="region" aria-label="{title}">{table}</div>'
+        if skills:
+            table = table.replace('<th>', '<th scope="col">')
+            table = re.sub(r'<tr>(\s*)<td>(.*?)</td>',
+                           r'<tr>\1<th scope="row">\2</th>', table, flags=re.DOTALL)
         return f'<div class="table-scroll" tabindex="0" role="region" aria-label="比較表。横にスクロールできます">{table}</div>'
 
     return re.sub(r'<table>.*?</table>', wrap, body, flags=re.DOTALL)
@@ -183,9 +231,12 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
         body_html = str(markdown2.markdown(body, extras=['tables', 'header-ids'], safe_mode='escape'))
         body_html = MARKER.sub(lambda m: f'<a class="tag source-tag" href="#source-{m[1]}" title="{html.escape(sources[m[1]]["region"] + " / " + sources[m[1]]["scope"], quote=True)}">{html.escape(sources[m[1]]["tag"])}</a>', body_html)
         gear_class = any(slug == f'gear/{key}' for key, _ in GEAR_CLASSES)
-        body_html = render_tables(body_html, gear_class)
+        body_html = render_tables(body_html, gear_class, skills=slug == 'skills')
         layout = meta.get('layout')
         is_portal = layout in ('portal', 'resources', 'events')
+        if layout in ('guide-home', 'guide-builds'):
+            partial = 'home.html' if layout == 'guide-home' else 'builds.html'
+            body_html += (ROOT / 'templates' / partial).read_text(encoding='utf-8')
         if is_portal:
             portal_data = json.loads((ROOT / 'data/portal.json').read_text(encoding='utf-8'))
             if layout in ('portal', 'events') and portal_data['checked_at'] != meta['checked_at']:
@@ -218,7 +269,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             body_html = body_html.replace(marker, render_pet_tracker(catalog, sources, meta['source_ids']), 1)
         headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
         toc = ''
-        if len(headings) >= 3 and not is_portal:
+        if len(headings) >= 3 and not is_portal and layout not in ('guide-home', 'guide-builds'):
             links = ''.join(f'<li><a href="#{html.escape(anchor, quote=True)}">{re.sub("<[^>]+>", "", title)}</a></li>'
                             for anchor, title in headings)
             toc = '<nav class="article-toc" aria-label="このページの目次"><p>このページの目次</p><ul>' + links + '</ul></nav>'
@@ -227,7 +278,8 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             'REGION_LABEL': 'Global版・Asia',
             'CSS': f'/assets/{assets["style"]}',
             'HOME': relative_link(slug, ''), 'NAV': navigation(slug, known),
-            'BODY': gear_subnavigation(slug, known) + toc + body_html,
+            'BREADCRUMBS': breadcrumbs(slug, meta['title'], known),
+            'BODY': section_navigation(slug, known) + gear_subnavigation(slug, known) + toc + body_html,
             'SOURCES': render_sources(meta['source_ids'], sources),
             'PAGE_CLASS': 'page-' + (slug.replace('/', '-') or 'home') + (' page-gear' if slug.startswith('gear/') else ''),
             'ABOUT': relative_link(slug, 'sources'),
