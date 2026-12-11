@@ -1,4 +1,6 @@
-{"slug":"events","title":"イベント","checked_at":"2026-11-19","source_ids":["global-patch-2026-11-18-official","global-patch-2026-11-18-jp","pet-shop-award-coupon","global-patch-2026-11-11-official","global-maintenance-2026-11-11-official","global-patch-2026-11-04-official","global-maintenance-2026-11-04-official","halloween-official","attendance-official","launch-rewards-current","asia-pass-2026-10-28","global-matchmaking-2026-11-11-official","asia-patch-2026-11-04-check"],"layout":"events"}
+{"slug":"events","title":"イベント","checked_at":"2026-12-11","source_ids":["global-patch-2026-11-18-official","global-patch-2026-11-18-jp","pet-shop-award-coupon","global-patch-2026-11-11-official","global-maintenance-2026-11-11-official","global-patch-2026-11-04-official","global-maintenance-2026-11-04-official","halloween-official","attendance-official","launch-rewards-current","asia-pass-2026-10-28","global-matchmaking-2026-11-11-official","asia-patch-2026-11-04-check","japan-winter-2026-12-02"],"layout":"events"}
+
+[新しい育成情報と公式出典のまとめ](/updates/)
 
 ## 11/18 アップデート
 
