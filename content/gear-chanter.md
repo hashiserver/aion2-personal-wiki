@@ -1,4 +1,4 @@
-{"slug":"gear/chanter","title":"チャンター｜装備オプション厳選","checked_at":"2026-12-16","source_ids":["gear-global-roll-pool","gear-global-vacron-cloak","pve-chanter","asia-arcana-db"]}
+{"slug":"gear/chanter","title":"チャンター｜装備オプション厳選","checked_at":"2026-12-18","source_ids":["gear-global-roll-pool","gear-global-vacron-cloak","pve-chanter","asia-arcana-db"]}
 
 ## 部位別の必須2つと妥協枠
 
@@ -26,9 +26,13 @@
 
 マントの「完璧」は通常抽選・バクロンのマントでは確認されていません。[[source:gear-global-vacron-cloak]]
 
-岩撃砕③の確定クリティカルがなくなったため、クリティカルの付いた装備は残しておく。戦闘速度や威力を外す前に、同じボス・同じバフで岩撃砕のクリティカル率と総ダメージを比較する。[12/16公式パッチ](https://aion2.plaync.com/en-us/board/update/view?articleId=6b224500b91033e0fd9468f2)
+先に[種族理解度の3・6・9枠目](/pet-insight/)で追加命中とクリティカルを調整し、足りない分だけ装備で補う。不敗のマントラ②から命中が消えたため、以前と同じ装備でも攻撃が外れないか確認する。
+
+岩撃砕③の確定クリティカルがなくなったため、クリティカルの付いた装備は残しておく。戦闘速度や威力を外す前に、同じボス・同じバフで岩撃砕のクリティカル率と総ダメージを比較する。[12/16公式パッチ](https://aion2.plaync.com/ja-jp/board/update/view?articleId=6b2245005afb139813518255)
 
 ## アルカナ厳選
+
+シーズン2の新セットには**天秤**が追加された。下表は従来の5部位の目安。天秤の推奨効果は未確認のため、まず装着後の合計Lvを[スキル特化表](/skills/)と照合する。[Asia公式の変更内容](https://aion2.plaync.com/ja-jp/board/update/view?articleId=6b2245005afb139813518255)
 
 種類は**聖杯・羊皮紙・コンパスは活力、鐘は魔力**が目安。鏡は差が小さいので、活力か魔力かより付与スキルを優先する。付与欄は全部を揃える条件ではなく、使うスキルの合計Lvに応じて残す候補。
 
