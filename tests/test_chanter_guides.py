@@ -17,6 +17,7 @@ class ChanterGuideTests(unittest.TestCase):
             self.assertNotIn('週の期限までに', home)
             stigma = (root / 'stigma/index.html').read_text()
             self.assertIn('335pt', stigma)
+            self.assertIn('359pt', stigma)
             self.assertIn('合計280pt', stigma)
             for private_marker in ('前回の記録', '現在の所持量', 'あと32pt'):
                 self.assertNotIn(private_marker, stigma)
@@ -31,7 +32,8 @@ class ChanterGuideTests(unittest.TestCase):
                 self.assertIn('/gear/chanter/#アルカナ厳選', (root / path).read_text())
             gear = (root / 'gear/chanter/index.html').read_text()
             self.assertIn('id="アルカナ厳選"', gear)
-            self.assertIn('鏡は差が小さい', gear)
+            self.assertIn('懲罰の天秤', gear)
+            self.assertIn('懲罰4＋活力2', gear)
             self.assertEqual(check_site(root), [])
 
     def test_original_pet_storage_key_survives(self):
