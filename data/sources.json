@@ -664,5 +664,14 @@
     "scope": "日本向け開催期間と出席日数",
     "published_at": "2026-12-17",
     "checked_at": "2026-12-22"
+  },
+  "notmeter-global-chanter-20261222": {
+    "title": "NotMeter｜装備・スキル構成 → グローバル → チャンター",
+    "url": "https://notmeter.com/?view=setup-guide",
+    "tag": "NotMeter",
+    "region": "Global全域",
+    "scope": "2026/12/14〜22の記録。ダンジョンランキングから直近30日以内のPvE構成を1人1件、100人分集計。訓練用ダミーを除外。",
+    "published_at": null,
+    "checked_at": "2026-12-22"
   }
 }
