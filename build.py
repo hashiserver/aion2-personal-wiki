@@ -1,6 +1,7 @@
 """Generate a static wiki with page-specific progressive enhancements."""
 import html
 import hashlib
+from datetime import date
 import json
 from pathlib import Path
 import posixpath
@@ -204,6 +205,45 @@ def render_build_mode(slug: str, articles: dict[str, str]) -> str:
     return ''.join(sections)
 
 
+def load_guides(content_dir: Path, data_dir: Path) -> list:
+    articles = [load_article(p) for p in sorted(content_dir.rglob('*.md'))]
+    updates_path = data_dir / 'updates.json'
+    if not updates_path.exists() and not any(meta.get("layout") == "guide-home" for meta, _ in articles):
+        return articles
+
+    updates = json.loads(updates_path.read_text(encoding='utf-8'))
+    portal = json.loads((data_dir / 'portal.json').read_text(encoding='utf-8'))
+    guides = []
+    for meta, body in articles:
+        slug = meta['slug']
+        if slug.split('/')[0] == 'gear' and slug not in ('gear/chanter', 'gear/transfer'):
+            continue
+        if meta.get('layout') == 'guide-home':
+            meta['checked_at'] = portal['checked_at']
+        if meta.get('layout') in ('portal', 'events'):
+            meta['checked_at'] = portal['checked_at']
+            groups = ['events'] if slug == 'events' else ['daily', 'weekly', 'accumulating', 'optional', 'exchanges']
+            ids = [item['source_id'] for group in groups for item in portal[group]]
+            meta['source_ids'] = list(dict.fromkeys(meta['source_ids'] + ids))
+        if slug in updates:
+            update = updates.pop(slug)
+            meta['checked_at'] = date.fromisoformat(update['checked_at']).isoformat()
+            meta['source_ids'] = list(dict.fromkeys(meta['source_ids'] + update['source_ids']))
+            intro, *sections = re.split(r'^## ', body, flags=re.MULTILINE)
+            existing = {part.partition('\n')[0]: part.rstrip() for part in sections}
+            if len(existing) != len(sections):
+                raise ValueError(f'duplicate section in {slug}')
+            for heading, lines in update['sections'].items():
+                if not heading.strip() or not isinstance(lines, list) or not lines:
+                    raise ValueError(f'invalid guide section: {slug}/{heading}')
+                existing[heading] = heading + '\n\n' + '\n'.join(lines)
+            body = intro.rstrip() + ''.join('\n\n## ' + part for part in existing.values())
+        guides.append((meta, body))
+    if updates:
+        raise ValueError(f'unknown guide routes: {list(updates)}')
+    return guides
+
+
 def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
     sources = json.loads(sources_path.read_text(encoding='utf-8'))
     for sid, s in sources.items():
@@ -215,7 +255,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
         for field in ('title', 'tag', 'region', 'scope', 'checked_at', 'published_at'):
             if field not in s:
                 raise ValueError(f'missing source field {field}: {sid}')
-    articles = [load_article(p) for p in sorted(content_dir.rglob('*.md'))]
+    articles = load_guides(content_dir, sources_path.parent)
     by_route = {meta['slug']: (meta, body) for meta, body in articles}
     if 'builds' in by_route and by_route['builds'][0].get('layout') == 'guide-builds':
         preset_meta, intro = by_route['builds']
@@ -224,6 +264,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             preset_meta['source_ids'] + [sid for ref in references for sid in ref['source_ids']]))
         for route, (_, mode, _) in BUILD_MODES.items():
             meta = preset_meta if route == 'builds' else preset_meta.copy()
+            meta['checked_at'] = max([meta['checked_at']] + [ref['checked_at'] for ref in references])
             meta.update(slug=route, title=f'チャンターのビルド｜{mode}')
             if route != 'builds':
                 articles.append((meta, intro))
@@ -284,9 +325,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
                 body_html += render_build_mode(slug, article_bodies)
         body_html = MARKER.sub(lambda m: f'<a class="tag source-tag" href="#source-{m[1]}" title="{html.escape(sources[m[1]]["region"] + " / " + sources[m[1]]["scope"], quote=True)}">{html.escape(sources[m[1]]["tag"])}</a>', body_html)
         if is_portal:
-            portal_data = json.loads((ROOT / 'data/portal.json').read_text(encoding='utf-8'))
-            if layout in ('portal', 'events') and portal_data['checked_at'] != meta['checked_at']:
-                raise ValueError('portal checked date does not match article')
+            portal_data = json.loads((sources_path.parent / 'portal.json').read_text(encoding='utf-8'))
             renderer = {'portal': render_portal, 'resources': render_links, 'events': render_events}[layout]
             rendered = renderer(portal_data, sources, meta['source_ids'])
             if layout == 'portal':

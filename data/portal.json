@@ -1,6 +1,71 @@
 {
-  "checked_at": "2026-12-11",
+  "checked_at": "2026-12-22",
   "events": [
+    {
+      "id": "winter-blessing",
+      "source_id": "nc-japan-s2-attendance",
+      "category": "期間限定",
+      "title": "Winter’s Blessing",
+      "starts_on": "2026-12-16",
+      "ends_on": "2026-12-30",
+      "period": "2026/12/16 定期メンテナンス後〜2026/12/30 定期メンテナンス前",
+      "description": "出席簿で7日分の報酬を受け取る。14日間の冬の出席簿より先に終了。",
+      "deadline": "2026/12/30 定期メンテナンス前",
+      "short_end": "2026/12/30 定期メンテナンス前",
+      "coverage": "asia"
+    },
+    {
+      "id": "santa-day",
+      "source_id": "nc-japan-s2-attendance",
+      "category": "期間限定",
+      "title": "Santa for a Day",
+      "starts_on": "2026-12-16",
+      "ends_on": "2026-12-30",
+      "period": "2026/12/16 定期メンテナンス後〜2026/12/30 定期メンテナンス前",
+      "description": "クリスマスクエストの進行と報酬の受け取りを確認する。",
+      "deadline": "2026/12/30 定期メンテナンス前",
+      "short_end": "2026/12/30 定期メンテナンス前",
+      "coverage": "asia"
+    },
+    {
+      "id": "winter-start",
+      "source_id": "nc-japan-s2-attendance",
+      "category": "期間限定",
+      "title": "幸せな冬の始まり",
+      "starts_on": "2026-12-16",
+      "ends_on": "2027-01-06",
+      "period": "2026/12/16 定期メンテナンス後〜2027/01/06 定期メンテナンス前",
+      "description": "14日間の出席簿を開き、未受取の日を確認する。",
+      "deadline": "2027/01/06 定期メンテナンス前",
+      "short_end": "2027/01/06 定期メンテナンス前",
+      "coverage": "asia"
+    },
+    {
+      "id": "winter-festival",
+      "source_id": "nc-japan-s2-attendance",
+      "category": "期間限定",
+      "title": "Winter Festival in Atreia",
+      "starts_on": "2026-12-16",
+      "ends_on": "2027-01-06",
+      "period": "2026/12/16 定期メンテナンス後〜2027/01/06 定期メンテナンス前",
+      "description": "シューゴ フェスタに参加してイベント報酬を確認する。",
+      "deadline": "2027/01/06 定期メンテナンス前",
+      "short_end": "2027/01/06 定期メンテナンス前",
+      "coverage": "asia"
+    },
+    {
+      "id": "s2-attendance",
+      "source_id": "nc-japan-s2-attendance",
+      "category": "期間限定",
+      "title": "シーズン2アップデート記念出席簿",
+      "starts_on": "2026-12-16",
+      "ends_on": "2027-03-10",
+      "period": "2026/12/16 定期メンテナンス後〜2027/03/10 定期メンテナンス前",
+      "description": "出席簿で7日分の記念報酬を受け取る。",
+      "deadline": "2027/03/10 定期メンテナンス前",
+      "short_end": "2027/03/10 定期メンテナンス前",
+      "coverage": "asia"
+    },
     {
       "source_id": "japan-winter-2026-12-02",
       "category": "期間限定",
@@ -283,44 +348,9 @@
   ],
   "classes": [
     {
-      "name": "グラディエーター",
-      "leveling": "build-gladiator",
-      "pve": "pve-gladiator"
-    },
-    {
-      "name": "テンプラー",
-      "leveling": "build-templar",
-      "pve": "pve-templar"
-    },
-    {
-      "name": "アサシン",
-      "leveling": "build-assassin",
-      "pve": "pve-assassin"
-    },
-    {
-      "name": "レンジャー",
-      "leveling": "build-ranger",
-      "pve": "pve-ranger"
-    },
-    {
       "name": "チャンター",
       "leveling": "build-chanter",
       "pve": "pve-chanter"
-    },
-    {
-      "name": "クレリック",
-      "leveling": "build-cleric",
-      "pve": "pve-cleric"
-    },
-    {
-      "name": "ソーサラー",
-      "leveling": "build-sorcerer",
-      "pve": "pve-sorcerer"
-    },
-    {
-      "name": "スピリットマスター",
-      "leveling": "build-spiritmaster",
-      "pve": "pve-spiritmaster"
     }
   ],
   "guides": [
