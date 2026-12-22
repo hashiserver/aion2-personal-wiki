@@ -982,22 +982,66 @@ td strong {
   white-space: nowrap;
 }
 
-/* Skills & Preset Skills Sticky First Column */
-:is(.page-skills .table-scroll, .preset-skills) table {
+/* Skills and preset builds share the same level comparison. */
+.skill-grid {
+  container: skills / inline-size;
+}
+
+.skill-grid table {
   min-inline-size: 33rem;
 }
 
-:is(.page-skills .table-scroll, .preset-skills) tr > :first-child {
+.skill-grid :is(th, td) {
+  text-align: center;
+  vertical-align: middle;
+}
+
+.skill-grid tr > :first-child {
   position: sticky;
   inset-inline-start: 0;
   min-inline-size: 7.2rem;
-  z-index: 1;
+  text-align: start;
   box-shadow: 1px 0 0 var(--line);
 }
 
-:is(.page-skills .table-scroll, .preset-skills) thead tr > :first-child {
-  background: #e6eef5;
-  z-index: 2;
+.skill-grid tbody td:last-child {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@container skills (width < 36rem) {
+  .skill-grid table {
+    min-inline-size: 16rem;
+  }
+
+  .skill-grid :is(th, td) {
+    padding: 0.6rem 0.12rem;
+    line-height: 1.4;
+  }
+
+  .skill-grid tr > :first-child {
+    min-inline-size: 0;
+    padding-inline: 0.35rem;
+    font-size: 0.875rem;
+  }
+
+  .skill-grid thead th {
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+
+  .skill-grid thead span {
+    display: block;
+  }
+
+  .skill-grid tbody td {
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .skill-plus {
+    display: none;
+  }
 }
 
 /* Progression & Species Insight Table Column Widths */
