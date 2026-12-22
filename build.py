@@ -183,6 +183,18 @@ def render_tables(body: str, gear_class: bool, skills: bool = False) -> str:
     return re.sub(r'<table>.*?</table>', wrap, body, flags=re.DOTALL)
 
 
+def render_tips(body_html: str) -> str:
+    """Expand standalone markers only after Markdown has escaped the content."""
+    pattern = r'<p>\[\[tip:([^<>\n]+?)\]\]</p>(.*?)<p>\[\[/tip\]\]</p>'
+    result = re.sub(pattern, (
+        r'<details class="guide-tip"><summary><span>Tips</span>\1</summary>'
+        r'<div>\2</div></details>'
+    ), body_html, flags=re.DOTALL)
+    if '[[tip:' in result or '[[/tip]]' in result:
+        raise ValueError('Unpaired guide tip markers')
+    return result
+
+
 def render_build_mode(slug: str, articles: dict[str, str]) -> str:
     """Reuse the same source sections as the cross-mode reference pages."""
     _, heading, anchor = BUILD_MODES[slug]
@@ -195,6 +207,8 @@ def render_build_mode(slug: str, articles: dict[str, str]) -> str:
         if topic == 'titles':
             content = content.removesuffix('[用途別ビルドへ戻る](/builds/)').rstrip()
         rendered = str(markdown2.markdown(content, extras=['tables'], safe_mode='escape'))
+        if topic == 'stigma':
+            rendered = re.sub(r'<td>([^<]+)</td>', lambda cell: cell[0].replace('／', '<br>'), rendered)
         for target, _ in BUILD_TOPICS:
             rendered = rendered.replace(f'href="/{target}/#{anchor}"', f'href="#preset-{target}"')
         rendered = render_tables(rendered, False, skills=topic == 'skills')
@@ -313,7 +327,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
     template = (ROOT / 'templates/page.html').read_text(encoding='utf-8')
     for meta, body in articles:
         slug = meta['slug']
-        body_html = str(markdown2.markdown(body, extras=['tables', 'header-ids'], safe_mode='escape'))
+        body_html = str(markdown2.markdown(body, extras=['tables', 'header-ids'], safe_mode='escape')) if body else ''
         gear_class = any(slug == f'gear/{key}' for key, _ in GEAR_CLASSES)
         body_html = render_tables(body_html, gear_class, skills=slug == 'skills')
         layout = meta.get('layout')
@@ -323,6 +337,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             body_html += (ROOT / 'templates' / partial).read_text(encoding='utf-8')
             if layout == 'guide-builds':
                 body_html += render_build_mode(slug, article_bodies)
+        body_html = render_tips(body_html)
         body_html = MARKER.sub(lambda m: f'<a class="tag source-tag" href="#source-{m[1]}" title="{html.escape(sources[m[1]]["region"] + " / " + sources[m[1]]["scope"], quote=True)}">{html.escape(sources[m[1]]["tag"])}</a>', body_html)
         if is_portal:
             portal_data = json.loads((sources_path.parent / 'portal.json').read_text(encoding='utf-8'))
@@ -357,7 +372,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
         if len(headings) >= 3 and not is_portal and layout not in ('guide-home', 'guide-builds'):
             links = ''.join(f'<li><a href="#{html.escape(anchor, quote=True)}">{re.sub("<[^>]+>", "", title)}</a></li>'
                             for anchor, title in headings)
-            toc = '<nav class="article-toc" aria-label="このページの目次"><p>このページの目次</p><ul>' + links + '</ul></nav>'
+            toc = '<nav class="article-toc" aria-label="このページの目次"><details><summary>このページの目次</summary><ul>' + links + '</ul></details></nav>'
         values = {
             'TITLE': html.escape(meta['title']), 'DATE': html.escape(meta['checked_at']),
             'REGION_LABEL': 'Global版・Asia',
