@@ -10,7 +10,7 @@ import shutil
 from urllib.parse import urlsplit, urlunsplit
 
 import markdown2
-from portal import render_portal, render_links, render_events, render_character
+from portal import render_portal, render_links, render_events, render_character, render_choices
 
 ROOT = Path(__file__).resolve().parent
 GUIDE_NAV = [
@@ -349,6 +349,8 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
     header_rules.extend(f'/assets/{name}\n  Cache-Control: public, max-age=31536000, immutable' for name in assets.values())
     (output_dir / '_headers').write_text('\n\n'.join(header_rules) + '\n', encoding='utf-8')
     template = (ROOT / 'templates/page.html').read_text(encoding='utf-8')
+    portal_path = sources_path.parent / 'portal.json'
+    profile = json.loads(portal_path.read_text(encoding='utf-8')).get('character') if portal_path.exists() else None
     for meta, body in articles:
         slug = meta['slug']
         body_html = str(markdown2.markdown(body, extras=['tables', 'header-ids'], safe_mode='escape')) if body else ''
@@ -360,10 +362,11 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             partial = 'home.html' if layout == 'guide-home' else 'builds.html'
             body_html += (ROOT / 'templates' / partial).read_text(encoding='utf-8')
             if layout == "guide-home":
-                data = json.loads((sources_path.parent / "portal.json").read_text(encoding="utf-8"))
-                body_html = body_html.replace("<!-- character -->", render_character(data.get("character")))
+                body_html = body_html.replace("<!-- character -->", render_character(profile))
             if layout == 'guide-builds':
                 body_html += render_build_mode(slug, article_bodies)
+        if layout != 'guide-home':
+            body_html = render_choices(profile, slug) + body_html
         body_html = render_tips(body_html)
         body_html = MARKER.sub(lambda m: f'<a class="tag source-tag" href="#source-{m[1]}" title="{html.escape(sources[m[1]]["region"] + " / " + sources[m[1]]["scope"], quote=True)}">{html.escape(sources[m[1]]["tag"])}</a>', body_html)
         if is_portal:
