@@ -3,34 +3,35 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
   /* Surfaces & Neutrals */
-  --wash: #f2f5f8;
-  --paper: #ffffff;
-  --surface-subtle: #f7f9fc;
-  --soft: #e9f1f7;
-  --soft-hover: #dde9f3;
-  --line: #d5dfe8;
-  --line-strong: #b8c8d6;
+  --wash: #0b101a;
+  --paper: #141d2b;
+  --surface-subtle: #192436;
+  --soft: #1c2b40;
+  --soft-hover: #253951;
+  --line: #2c3a50;
+  --line-strong: #425875;
 
   /* Brand & Accent (Deep Navy & Restrained Warm Gold) */
-  --navy-deep: #102339;
-  --navy: #16314e;
-  --navy-hover: #214368;
-  --ink: #152638;
-  --muted: #4e6375;
-  --accent: #165580;
-  --accent-hover: #0e3d5e;
+  --navy-deep: #101928;
+  --navy: #223958;
+  --navy-hover: #284667;
+  --ink: #eaf1ff;
+  --muted: #a8bbd3;
+  --accent: #86c9ff;
+  --accent-hover: #74ead8;
   --gold: #e6be7a;
   --gold-line: #c79c57;
 
   /* Semantic Status */
-  --amber-ink: #78410c;
-  --amber-wash: #fff2d9;
-  --amber-line: #e4c58e;
-  --green-ink: #235733;
-  --green-wash: #e6f2ea;
-  --green-line: #b9d8c3;
-  --focus-ring: #b36214;
+  --amber-ink: #ffd497;
+  --amber-wash: #332b23;
+  --amber-line: #785d38;
+  --green-ink: #83ead2;
+  --green-wash: #123632;
+  --green-line: #286159;
+  --focus-ring: #ffd280;
 
   /* Radii & Shadows */
   --radius-sm: 5px;
@@ -134,7 +135,7 @@ code {
   border-radius: 4px;
   background: var(--soft);
   border: 1px solid var(--line);
-  color: var(--navy-deep);
+  color: var(--ink);
 }
 
 blockquote {
@@ -429,7 +430,7 @@ details[open] > summary::before {
 
 .section-switch a[aria-current] {
   background: var(--soft);
-  color: var(--navy-deep);
+  color: var(--ink);
   font-weight: 750;
   border-bottom-color: var(--accent);
 }
@@ -437,7 +438,7 @@ details[open] > summary::before {
 /* Level 2 Sub-Navigation: Build Mode Segmented Pill Control (.preset-switch) */
 .section-switch.preset-switch {
   display: inline-flex;
-  background: #e4ecf3;
+  background: var(--soft);
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.22rem;
@@ -471,7 +472,7 @@ details[open] > summary::before {
 }
 
 .section-switch.preset-switch a:hover {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--soft-hover);
   color: var(--ink);
 }
 
@@ -518,7 +519,7 @@ details[open] > summary::before {
 }
 
 .gear-subnav-links a[aria-current="page"] {
-  background: var(--accent);
+  background: #245488;
   border-color: var(--accent);
   color: #ffffff;
   font-weight: 750;
@@ -628,7 +629,7 @@ main > h2 {
   padding: 0.15rem 0 0.45rem 0.75rem;
   border-left: 4px solid var(--gold-line);
   border-bottom: 1px solid var(--line);
-  color: var(--navy-deep);
+  color: var(--ink);
   font-size: 1.16rem;
   font-weight: 780;
   line-height: 1.45;
@@ -666,7 +667,7 @@ main > h2:first-of-type {
   padding: 0.2rem 0.6rem;
   border-radius: var(--radius-sm);
   background: var(--soft);
-  color: var(--navy);
+  color: var(--ink);
   font-size: 0.78rem;
   font-weight: 750;
   letter-spacing: 0.04em;
@@ -782,7 +783,7 @@ main > h2:first-of-type {
   font-size: 1.1rem;
   font-weight: 780;
   line-height: 1.4;
-  color: var(--navy-deep);
+  color: var(--ink);
 }
 
 .start-card strong::after {
@@ -863,7 +864,7 @@ main > h2:first-of-type {
   padding: 0.35rem 0.9rem;
   border-radius: var(--radius-sm);
   background: var(--soft);
-  color: var(--navy-deep);
+  color: var(--ink);
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 720;
@@ -942,12 +943,12 @@ tbody tr:last-child :is(th, td) {
 }
 
 thead th {
-  background: #e6eef5;
-  color: var(--navy-deep);
+  background: var(--soft);
+  color: var(--ink);
   font-size: 0.84rem;
   font-weight: 750;
   letter-spacing: 0.01em;
-  border-bottom: 2px solid #c5d4e2;
+  border-bottom: 2px solid var(--line-strong);
 }
 
 tbody tr:nth-child(even) td {
@@ -956,7 +957,7 @@ tbody tr:nth-child(even) td {
 
 tbody th[scope="row"] {
   font-weight: 720;
-  color: var(--navy-deep);
+  color: var(--ink);
   background: var(--paper);
 }
 
@@ -965,11 +966,11 @@ tbody tr:nth-child(even) th[scope="row"] {
 }
 
 tbody tr:hover :is(td, th[scope="row"]) {
-  background: #e8f2fa;
+  background: var(--soft);
 }
 
 td strong {
-  color: var(--navy-deep);
+  color: var(--ink);
   font-weight: 750;
 }
 
@@ -1102,7 +1103,7 @@ td strong {
 }
 
 .page-gear thead th:first-child {
-  background: #e6eef5;
+  background: var(--soft);
   z-index: 2;
 }
 
@@ -1185,16 +1186,16 @@ td strong {
 
 .guide-tip {
   margin-block: 0.75rem;
-  border: 1px solid #c3d4e3;
+  border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
-  background: #f4f8fc;
+  background: var(--soft);
   color: var(--ink);
 }
 
 .guide-tip summary {
   padding: 0.65rem 0.95rem;
   min-height: 46px;
-  color: var(--navy-deep);
+  color: var(--ink);
   font-size: 0.92rem;
   font-weight: 680;
   line-height: 1.5;
@@ -1227,7 +1228,7 @@ td strong {
 
 .guide-tip > div {
   padding: 0.85rem 1rem;
-  border-top: 1px solid #c3d4e3;
+  border-top: 1px solid var(--line-strong);
   background: var(--paper);
   border-radius: 0 0 var(--radius-md) var(--radius-md);
   font-size: 0.92rem;
@@ -1477,7 +1478,7 @@ td strong {
 
 .evidence:hover {
   background: var(--soft);
-  color: var(--navy-deep);
+  color: var(--ink);
 }
 
 /* Events */
@@ -1537,8 +1538,8 @@ td strong {
   align-items: center;
   font-size: 0.74rem;
   font-weight: 720;
-  background: #e9edf2;
-  color: #415362;
+  background: var(--soft);
+  color: var(--muted);
   border-radius: 4px;
   padding: 0.16rem 0.5rem;
 }
@@ -1556,8 +1557,8 @@ td strong {
 }
 
 .status.ended {
-  background: #eceff2;
-  color: #54626f;
+  background: var(--soft);
+  color: var(--muted);
 }
 
 .event-deadline {
@@ -1727,10 +1728,10 @@ td strong {
   display: inline-block;
   margin-left: 0.3rem;
   padding: 0.06rem 0.36rem;
-  border: 1px solid #bfd0dd;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
   background: var(--surface-subtle);
-  color: #36566a;
+  color: var(--muted);
   font-size: 0.69rem;
   font-weight: 650;
   white-space: nowrap;
@@ -1803,10 +1804,10 @@ td strong {
   align-items: center;
   min-height: 22px;
   padding: 0.1rem 0.42rem;
-  border: 1px solid #bfd0dd;
+  border: 1px solid var(--line-strong);
   border-radius: 4px;
-  background: #eef5fa;
-  color: #234e66;
+  background: var(--soft);
+  color: var(--muted);
   text-decoration: none;
   margin-inline: 0.15rem;
   vertical-align: baseline;
@@ -2055,8 +2056,6 @@ footer p {
 .cp-panel b, .cp-panel a { color: #70e3ce; }
 .cp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .cp-head strong { font-size: 1.4rem; }
-.cp-tip { background: #243249; margin-block: 16px; padding: 10px 14px; border-radius: 6px; }
-.cp-tip b { color: #ffd280; }
 .cp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 4px 24px; align-items: start; }
 .cp-row {
   display: grid;
@@ -2079,3 +2078,29 @@ footer p {
   .cp-row { grid-template-columns: 1fr 3em .4fr 3.3em; }
 }
 .cp-panel summary::before { color: #add7ff; }
+
+.choices {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--surface-subtle);
+  border-radius: var(--radius-md);
+  font-size: .9rem;
+}
+.choices small { color: var(--muted); display: block; }
+.cp-panel .choices { padding: 0; border: 0; background: none; }
+.cp-panel .choices > strong, .cp-panel .choices > small { display: none; }
+.choice-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); }
+.choice-grid > div {
+  padding: .8rem 1rem;
+  margin-top: .5rem;
+  background: var(--soft);
+  border-top: 2px solid var(--accent);
+  border-radius: 6px;
+}
+.choice-grid > div:nth-child(2) { border-color: var(--gold); }
+.choice-grid > div:nth-child(3) { border-color: var(--green-ink); }
+.choice-grid strong { display: block; margin-bottom: .35rem; color: var(--accent); }
+.loadout { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
+.loadout span { border-radius: 5px; background: var(--soft); padding: .35rem .55rem; }
+.loadout b { color: var(--green-ink); }

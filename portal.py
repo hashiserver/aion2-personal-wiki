@@ -260,7 +260,7 @@ def render_character(profile):
         <div><a href="{escape(profile['url'])}">NotMeter ↗</a>　{escape(latest['at'])}
           <br>前回　{escape(previous['at'])}</div>
       </div>
-      <div class="cp-tip"><b>火力アップ候補</b>　{escape(profile['tip'])}</div>
+      {render_choices(profile, '')}
       <div class="cp-grid">
         <div>
           <div class="cp-row"><strong>主要スキル</strong>現在<span>差</span>中央値</div>
@@ -277,3 +277,33 @@ def render_character(profile):
       <div class="cp-source"><a href="https://notmeter.com/?view=setup-guide">比較対象 ↗</a>　{escape(profile['benchmark'])}</div>
       <div class="cp-grid">{''.join(details)}</div>
     </section>"""
+
+
+def render_choices(profile, slug):
+    if not profile or 'recommendations' not in profile:
+        return ''
+    topics = {
+        '': ('gear', 'dps', 'healing'),
+        'gear': ('gear',), 'gear/chanter': ('gear',),
+        'skills': ('dps', 'healing'), 'builds': ('dps',),
+        'builds/healing': ('healing',), 'stigma': (), 'builds/pvp': (),
+    }
+    if slug not in topics:
+        return ''
+    cards = []
+    for topic in topics[slug]:
+        lines = profile['recommendations'][topic]
+        if not slug:
+            lines = lines[:1]
+        for title, note in lines:
+            cards.append(f'<div><strong>{escape(title)}</strong>{escape(note)}</div>')
+    equipped = ''
+    if slug in ('stigma', 'builds', 'builds/healing', 'builds/pvp'):
+        badges = ''.join(f'<span>{escape(name)} <b>Lv.{int(level)}</b></span>'
+                         for name, (level, _) in profile['stigma'].items() if level)
+        equipped = f'<div class="loadout">{badges}</div>'
+    label = '装着中のスティグマ' if equipped else '現在の構成から選ぶ候補'
+    return f"""<section class="choices" aria-label="{label}">
+      <strong>{escape(profile['name'])}　{label}</strong>
+      <small>NotMeter · {escape(profile['history'][-1]['at'])}</small>
+      {equipped}<div class="choice-grid">{''.join(cards)}</div></section>"""
