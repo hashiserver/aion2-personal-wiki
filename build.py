@@ -11,14 +11,19 @@ from urllib.parse import urlsplit, urlunsplit
 
 import markdown2
 from portal import render_portal, render_links, render_events
-from pets import render_pet_tracker
 
 ROOT = Path(__file__).resolve().parent
-GUIDE_NAV = [('gear/chanter', '装備'), ('builds', 'ビルド'), ('pets', 'ペット'), ('exchanges', '交換優先')]
+GUIDE_NAV = [
+    ('gear/chanter', '装備'),
+    ('builds', 'ビルド'),
+    ('pet-insight', '種族理解度'),
+    ('exchanges', '交換優先'),
+    ('daily', '日課・イベント'),
+]
 SECTION_PAGES = {
-    'builds': [('builds', '用途から選ぶ'), ('stigma', 'スティグマ5枠'), ('skills', 'スキル特化'), ('titles', '称号')],
-    'pets': [('pets', '購入チェック'), ('pet-insight', '種族理解度')],
-    'updates': [('updates', '最新まとめ'), ('events', 'イベント'), ('daily', '日課・週課')],
+    'gear/chanter': [('gear/chanter', '装備・アルカナ厳選'), ('gear/transfer', '強化・継承')],
+    'builds': [('builds', '用途別プリセット'), ('stigma', 'スティグマ5枠'), ('skills', 'スキル特化'), ('titles', '称号')],
+    'daily': [('daily', '日課・週課'), ('events', 'イベント・特典'), ('updates', '更新情報'), ('duty', '任務・指令')],
 }
 BUILD_MODES = {
     'builds': ('DPS', 'DPS', 'dps'),
@@ -26,7 +31,7 @@ BUILD_MODES = {
     'builds/pvp': ('PvP', 'PvP', 'pvp'),
 }
 BUILD_TOPICS = (('stigma', 'スティグマ5枠'), ('skills', 'スキル特化'), ('titles', '称号'))
-REFERENCE_NAV = [('', '日課・週課'), ('progression', 'IL育成'), ('duty', '任務・指令'), ('events', 'イベント'), ('gear', '装備厳選'), ('pets', 'ペット購入'), ('links', 'リンク集')]
+REFERENCE_NAV = [('', '日課・週課'), ('progression', 'IL育成'), ('duty', '任務・指令'), ('events', 'イベント'), ('gear', '装備厳選'), ('pet-insight', '種族理解度'), ('links', 'リンク集')]
 MARKER = re.compile(r'\[\[source:([a-z0-9-]+)\]\]')
 
 
@@ -60,9 +65,7 @@ def canonical_link(slug: str, ref: str, known_slugs: set[str]) -> str:
 def section_parent(slug: str) -> str:
     if slug in BUILD_MODES:
         return 'builds'
-    if slug.startswith('gear/'):
-        return 'gear/chanter'
-    if slug == 'gear':
+    if slug.startswith('gear/') or slug == 'gear':
         return 'gear/chanter'
     return next((parent for parent, pages in SECTION_PAGES.items()
                  if any(route == slug for route, _ in pages)), '')
@@ -82,29 +85,44 @@ def navigation(slug: str, known_slugs: set[str]) -> str:
     return '<ul>' + ''.join(items) + '</ul>'
 
 
-def section_navigation(slug: str, known: set[str]) -> str:
-    is_preset = slug in BUILD_MODES and 'builds/healing' in known
-    pages = ([(route, mode[0]) for route, mode in BUILD_MODES.items()] if is_preset
-             else SECTION_PAGES.get(section_parent(slug), []))
+def _render_nav_list(slug: str, pages: list[tuple[str, str]], known: set[str], active_route: str | None = None) -> list[str]:
+    target_active = slug if active_route is None else active_route
     links = []
     for route, label in pages:
         if route not in known:
             continue
-        current = ' aria-current="page"' if route == slug else ''
+        current = ' aria-current="page"' if route == target_active else ''
         links.append(f'<li><a href="{relative_link(slug, route)}"{current}>{html.escape(label)}</a></li>')
-    if len(links) < 2:
+    return links
+
+
+def section_navigation(slug: str, known: set[str]) -> str:
+    if 'builds' not in known:
         return ''
-    label = '構成を切り替える' if is_preset else '同じカテゴリのページ'
-    return f'<nav class="section-switch" aria-label="{label}"><ul>' + ''.join(links) + '</ul></nav>'
+    blocks = []
+    parent = section_parent(slug)
+    category_pages = SECTION_PAGES.get(parent, [])
+    active_category = 'builds' if slug in BUILD_MODES else slug
+    category_links = _render_nav_list(slug, category_pages, known, active_route=active_category)
+    if len(category_links) >= 2:
+        blocks.append('<nav class="section-switch" aria-label="同じカテゴリのページ"><ul>'
+                      + ''.join(category_links) + '</ul></nav>')
+    if slug in BUILD_MODES and 'builds/healing' in known:
+        preset_pages = [(route, mode[0]) for route, mode in BUILD_MODES.items()]
+        preset_links = _render_nav_list(slug, preset_pages, known)
+        if len(preset_links) >= 2:
+            blocks.append('<nav class="section-switch preset-switch" aria-label="構成を切り替える"><ul>'
+                          + ''.join(preset_links) + '</ul></nav>')
+    return ''.join(blocks)
 
 
 def breadcrumbs(slug: str, title: str, known: set[str]) -> str:
     if not slug or 'builds' not in known:
         return ''
     items = '<li><a href="/">ホーム</a></li>'
-    parent = 'gear' if slug.startswith('gear/') and slug != 'gear/chanter' else section_parent(slug) if slug != 'gear' else ''
+    parent = 'gear' if (slug.startswith('gear/') and slug != 'gear/chanter' and 'gear' in known) else section_parent(slug) if slug != 'gear' else ''
     if parent and parent != slug and parent in known:
-        label = '全クラスの装備' if parent == 'gear' else dict(GUIDE_NAV).get(parent, '更新情報')
+        label = '全クラスの装備' if parent == 'gear' else dict(GUIDE_NAV).get(parent, '日課・イベント')
         items += f'<li><a href="{relative_link(slug, parent)}">{html.escape(label)}</a></li>'
     items += f'<li><a href="{relative_link(slug, slug)}" aria-current="page">{html.escape(title)}</a></li>'
     return '<nav class="breadcrumbs" aria-label="現在の位置"><ol>' + items + '</ol></nav>'
@@ -123,8 +141,10 @@ GEAR_CLASSES = [
 
 
 def gear_subnavigation(slug: str, known_slugs: set[str]) -> str:
-    """Secondary navigation shared by gear overview and each class page."""
+    """Secondary navigation shared by multi-class gear overview and class pages."""
     if slug != 'gear' and not slug.startswith('gear/'):
+        return ''
+    if 'builds' in known_slugs and 'gear' not in known_slugs:
         return ''
     tabs = [('gear', '全体方針'), ('gear/transfer', '強化・継承')] + [('gear/' + key, label) for key, label in GEAR_CLASSES]
     links = []
@@ -133,12 +153,9 @@ def gear_subnavigation(slug: str, known_slugs: set[str]) -> str:
             continue
         selected = ' aria-current="page"' if target == slug else ''
         links.append(f'<a href="{relative_link(slug, target)}"{selected}>{html.escape(label)}</a>')
-    panel = ('<nav class="gear-subnav" aria-label="装備厳選：クラス切り替え">'
-             '<div class="gear-subnav-links">' + ''.join(links) + '</div></nav>')
-    if slug == 'gear/chanter' and 'builds' in known_slugs:
-        transfer = '<a href="/gear/transfer/">強化・継承</a>' if 'gear/transfer' in known_slugs else ''
-        return f'<div class="gear-tools">{transfer}</div>' if transfer else ''
-    return panel
+    return ('<nav class="gear-subnav" aria-label="装備厳選：クラス切り替え">'
+            '<div class="gear-subnav-links">' + ''.join(links) + '</div></nav>')
+
 
 
 def render_sources(ids: list[str], sources: dict) -> str:
@@ -308,8 +325,10 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
         if old_page not in expected_pages:
             old_page.unlink()
     (output_dir / 'assets').mkdir(exist_ok=True)
+    for stale in (output_dir / 'assets').glob('pets.*.js'):
+        stale.unlink()
     assets = {}
-    for stem, extension in [('style', 'css'), ('pets', 'js'), ('events', 'js')]:
+    for stem, extension in [('style', 'css'), ('events', 'js')]:
         data = (ROOT / 'assets' / f'{stem}.{extension}').read_bytes()
         name = f'{stem}.{hashlib.sha256(data).hexdigest()[:12]}.{extension}'
         for old in (output_dir / 'assets').glob(f'{stem}.*.{extension}'):
@@ -359,14 +378,6 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
                              '<div class="update-archive-body">' + body_html + '</div></details>')
             else:
                 body_html = body_html + rendered
-        if slug == 'pets':
-            catalog = json.loads((ROOT / 'data/pets.json').read_text(encoding='utf-8'))
-            if catalog['checked_at'] != meta['checked_at']:
-                raise ValueError('pet catalog checked date does not match article')
-            marker = '<p>[[pet-tracker]]</p>'
-            if body_html.count(marker) != 1:
-                raise ValueError('pet article must have one tracker marker')
-            body_html = body_html.replace(marker, render_pet_tracker(catalog, sources, meta['source_ids']), 1)
         headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
         toc = ''
         if len(headings) >= 3 and not is_portal and layout not in ('guide-home', 'guide-builds'):
@@ -384,7 +395,6 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             'PAGE_CLASS': 'page-' + (slug.replace('/', '-') or 'home') + (' page-gear' if slug.startswith('gear/') else ''),
             'ABOUT': relative_link(slug, 'sources'),
             'PAGE_SCRIPTS': (
-                f'<script defer src="/assets/{assets["pets"]}"></script>' if slug == 'pets' else
                 f'<script defer src="/assets/{assets["events"]}"></script>' if layout in ('portal', 'events') else ''
             ),
         }
