@@ -220,3 +220,60 @@ def render_events(data, sources, declared_ids):
             + '<section class="event-group" id="update-notes"><h2>更新・メンテナンス</h2>'
             + ('<ul class="event-notices">' + ''.join(link for _, link in sorted(notices, reverse=True)[:3]) +
                '</ul>' if notices else '') + '</section>')
+
+
+def comparison_rows(entries, adoption=False):
+    rows = []
+    for name, (level, reference) in entries.items():
+        current = f'Lv.{int(level)}' if level else '—'
+        value = '未集計'
+        bar = ''
+        if reference is not None:
+            if adoption:
+                value = f'{int(reference)}%'
+                bar = f'<progress aria-hidden="true" max="100" value="{int(reference)}"></progress>'
+            else:
+                value = f'Lv.{int(reference)}'
+                bar = f'{level - reference:+d}'
+        rows.append(f'<div class="cp-row"><span>{escape(name)}</span><b>{current}</b>'
+                    f'<span>{bar}</span><span>{value}</span></div>')
+    return ''.join(rows)
+
+
+def render_character(profile):
+    if not profile:
+        return ''
+    if not profile['url'].startswith('https://notmeter.com/?view=character&'):
+        raise ValueError('Invalid NotMeter profile URL')
+    previous, latest = profile['history'][-2:]
+    details = []
+    for label, lines in profile['details'].items():
+        items = ''.join(f'<div>{escape(line)}</div>' for line in lines)
+        details.append(f'<details><summary>{escape(label)}</summary>{items}</details>')
+    return f"""
+    <section class="cp-panel" aria-label="チャンターの公開プロフィール">
+      <div class="cp-head">
+        <div><strong>{escape(profile['name'])}</strong>　Lv.{int(profile['level'])}
+          <br>{escape(profile['server'])} · チャンター</div>
+        <div>戦闘力　<b>{latest['cp'] - previous['cp']:+,}</b><br><strong>{latest['cp']:,}</strong></div>
+        <div>IL　<b>{latest['il'] - previous['il']:+}</b><br><strong>{latest['il']:,}</strong></div>
+        <div><a href="{escape(profile['url'])}">NotMeter ↗</a>　{escape(latest['at'])}
+          <br>前回　{escape(previous['at'])}</div>
+      </div>
+      <div class="cp-tip"><b>火力アップ候補</b>　{escape(profile['tip'])}</div>
+      <div class="cp-grid">
+        <div>
+          <div class="cp-row"><strong>主要スキル</strong>現在<span>差</span>中央値</div>
+          {comparison_rows(profile['skills'])}
+        </div>
+        <div>
+          <div class="cp-row"><strong>スティグマ</strong>現在<span></span>採用率</div>
+          {comparison_rows(dict(list(profile['stigma'].items())[:5]), True)}
+          <details><summary>残りのスティグマ</summary>
+            {comparison_rows(dict(list(profile['stigma'].items())[5:]), True)}
+          </details>
+        </div>
+      </div>
+      <div class="cp-source"><a href="https://notmeter.com/?view=setup-guide">比較対象 ↗</a>　{escape(profile['benchmark'])}</div>
+      <div class="cp-grid">{''.join(details)}</div>
+    </section>"""
