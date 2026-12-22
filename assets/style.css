@@ -2043,42 +2043,6 @@ footer p {
   }
 }
 
-.cp-panel {
-  background: #101c2c;
-  color: #c3d1e2;
-  margin-block: 1rem 2rem;
-  padding: clamp(12px, 2vw, 24px);
-  border-radius: 14px;
-  font-size: .875rem;
-  font-variant-numeric: tabular-nums;
-}
-.cp-panel strong { color: #f6f9ff; }
-.cp-panel b, .cp-panel a { color: #70e3ce; }
-.cp-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-.cp-head strong { font-size: 1.4rem; }
-.cp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 4px 24px; align-items: start; }
-.cp-row {
-  display: grid;
-  grid-template-columns: 1fr 3em minmax(2em, .6fr) 3.3em;
-  align-items: center;
-  text-align: right;
-  gap: 4px;
-  min-height: 36px;
-  border-bottom: 1px solid #2b394d;
-}
-.cp-row > :first-child { text-align: left; color: white; }
-.cp-row progress { width: 100%; height: 10px; accent-color: #63bbff; }
-.cp-source { padding-block: 12px; font-size: .8rem; }
-.cp-panel details { background: #19283b; color: inherit; margin: 0; padding: 0 10px; border: 0; border-radius: 5px; }
-.cp-panel summary { cursor: pointer; padding: 10px 0; color: #add7ff; background: transparent; font-size: .875rem; }
-.cp-panel details > div:not(.cp-row) { padding: 8px 0; border-top: 1px solid #35445a; }
-@media (max-width: 560px) {
-  .cp-head > :first-child, .cp-head > :last-child { width: 100%; }
-  .cp-panel { font-size: .8rem; }
-  .cp-row { grid-template-columns: 1fr 3em .4fr 3.3em; }
-}
-.cp-panel summary::before { color: #add7ff; }
-
 .choices {
   margin-block: 1rem;
   padding: 1rem;
@@ -2088,8 +2052,6 @@ footer p {
   font-size: .9rem;
 }
 .choices small { color: var(--muted); display: block; }
-.cp-panel .choices { padding: 0; border: 0; background: none; }
-.cp-panel .choices > strong, .cp-panel .choices > small { display: none; }
 .choice-grid { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); }
 .choice-grid > div {
   padding: .8rem 1rem;
@@ -2101,6 +2063,8 @@ footer p {
 .choice-grid > div:nth-child(2) { border-color: var(--gold); }
 .choice-grid > div:nth-child(3) { border-color: var(--green-ink); }
 .choice-grid strong { display: block; margin-bottom: .35rem; color: var(--accent); }
-.loadout { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: .65rem; }
-.loadout span { border-radius: 5px; background: var(--soft); padding: .35rem .55rem; }
-.loadout b { color: var(--green-ink); }
+.choice-grid > div { display: flex; flex-direction: column; gap: .3rem; }
+.choice-grid strong { font-size: 1rem; margin: 0; }
+.choice-grid a { margin-top: auto; padding-top: .6rem; }
+.choice-grid > div:nth-child(2) strong { color: var(--gold); }
+.choice-grid > div:nth-child(3) strong { color: var(--green-ink); }

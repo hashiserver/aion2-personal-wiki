@@ -10,7 +10,7 @@ import shutil
 from urllib.parse import urlsplit, urlunsplit
 
 import markdown2
-from portal import render_portal, render_links, render_events, render_character, render_choices
+from portal import render_portal, render_links, render_events, render_choices
 
 ROOT = Path(__file__).resolve().parent
 GUIDE_NAV = [
@@ -362,7 +362,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             partial = 'home.html' if layout == 'guide-home' else 'builds.html'
             body_html += (ROOT / 'templates' / partial).read_text(encoding='utf-8')
             if layout == "guide-home":
-                body_html = body_html.replace("<!-- character -->", render_character(profile))
+                body_html = body_html.replace("<!-- character -->", render_choices(profile, slug))
             if layout == 'guide-builds':
                 body_html += render_build_mode(slug, article_bodies)
         if layout != 'guide-home':
