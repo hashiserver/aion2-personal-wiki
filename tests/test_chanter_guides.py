@@ -12,8 +12,9 @@ class ChanterGuideTests(unittest.TestCase):
             root = Path(directory)
             build_site(ROOT / 'content', ROOT / 'data/sources.json', root)
             home = (root / 'index.html').read_text()
-            for path in ('/gear/chanter/', '/stigma/', '/skills/', '/pets/', '/pet-insight/'):
+            for path in ('/gear/chanter/', '/stigma/', '/skills/', '/pet-insight/'):
                 self.assertIn(f'href="{path}"', home)
+            self.assertNotIn('href="/pets/"', home)
             self.assertNotIn('週の期限までに', home)
             stigma = (root / 'stigma/index.html').read_text()
             self.assertIn('335pt', stigma)
@@ -35,9 +36,6 @@ class ChanterGuideTests(unittest.TestCase):
             self.assertIn('懲罰の天秤', gear)
             self.assertIn('懲罰4＋活力2', gear)
             self.assertEqual(check_site(root), [])
-
-    def test_original_pet_storage_key_survives(self):
-        self.assertIn('aion2-pet-completed-v1', (ROOT / 'assets/pets.js').read_text())
 
     def test_december_updates_and_weekly_rewards_match(self):
         with TemporaryDirectory() as directory:

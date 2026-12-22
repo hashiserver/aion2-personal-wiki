@@ -35,18 +35,13 @@ class BuildTests(unittest.TestCase):
         (self.content / filename).write_text(json.dumps(meta) + '\n\n' + body)
 
 
-    def test_pet_shop_buying_guide_uses_current_roster_and_caveat(self):
-        text = (ROOT / 'content/pets.md').read_text(encoding='utf-8')
-        meta, body = text.split('\n', 1)
-        metadata = json.loads(meta)
-        roster = json.loads((ROOT / 'data/pets.json').read_text(encoding='utf-8'))
-        names = {pet['name'] for pet in roster['items']}
-        self.assertEqual(metadata['slug'], 'pets')
-        self.assertIn('ムームー族監督官', names)
-        self.assertIn('手懐けたザイフ', names)
-        self.assertIn('討伐で魂を得る経路が確認されていない', body)
-        self.assertIn('[[source:pet-shop-core-global]]', body)
-        self.assertLess(body.index('THANKSFROMAION2'), body.index('[[pet-tracker]]'))
+    def test_retired_pet_tracker_redirects_to_pet_insight(self):
+        self.assertFalse((ROOT / 'content/pets.md').exists())
+        self.assertFalse((ROOT / 'data/pets.json').exists())
+        self.assertFalse((ROOT / 'assets/pets.js').exists())
+        redirects = (ROOT / '_redirects').read_text(encoding='utf-8')
+        for legacy in ('/pets /pet-insight/ 302', '/pets/ /pet-insight/ 302', '/pets/index.html /pet-insight/ 302'):
+            self.assertIn(legacy, redirects)
 
     def test_unknown_source_is_rejected(self):
         self.article('index.md', ids=['missing'])

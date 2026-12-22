@@ -124,7 +124,7 @@ def render_portal(data, sources, declared_ids):
             '</div>' + panel('optional', '開催時・余裕があれば', '', collapsed=True) +
             exchange_note + '<div class="related"><a href="/progression/">IL別の次の育成目標</a>'
             '<a href="/gear/chanter/">チャンターの装備厳選</a>'
-            '<a href="/pets/">ショップで買うペット</a><a href="/links/">ビルド・マップ・計算機</a></div>')
+            '<a href="/pet-insight/">種族理解度の厳選</a><a href="/links/">ビルド・マップ・計算機</a></div>')
 
 
 def render_links(data, sources, declared_ids):
