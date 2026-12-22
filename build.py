@@ -174,10 +174,15 @@ def render_tables(body: str, gear_class: bool, skills: bool = False) -> str:
             title = 'Asia向けの魂刻印厳選候補'
             table = table.replace('<table role="table">', f'<table role="table" aria-label="{title}">')
             return f'<div class="table-scroll gear-options" tabindex="0" role="region" aria-label="{title}">{table}</div>'
-        if skills:
-            table = table.replace('<th>', '<th scope="col">')
+        table = table.replace('<th>', '<th scope="col">')
+        if skills and headers and headers[0] == 'スキル':
             table = re.sub(r'<tr>(\s*)<td>(.*?)</td>',
                            r'<tr>\1<th scope="row">\2</th>', table, flags=re.DOTALL)
+            table = re.sub(r'(?<=[①-⑤])＋(?=[①-⑤])', '<span class="skill-plus">＋</span>', table)
+            table = table.replace('<th scope="col">Lv', '<th scope="col"><span>Lv</span>')
+            table = table.replace('<table>', '<table aria-label="スキル別の特化番号と合計レベル">')
+            return (f'<div class="table-scroll skill-grid" tabindex="0" role="region" '
+                    f'aria-label="スキル特化の比較">{table}</div>')
         return f'<div class="table-scroll" tabindex="0" role="region" aria-label="比較表。横にスクロールできます">{table}</div>'
 
     return re.sub(r'<table>.*?</table>', wrap, body, flags=re.DOTALL)

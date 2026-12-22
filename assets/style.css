@@ -230,9 +230,6 @@ main{max-width:1088px;margin:auto;padding:1.7rem 1.5rem 0}
 
 /* Guide pages keep comparison columns readable on a phone. */
 :is(.page-skills,.page-stigma,.page-pet-insight) main>h2{margin-block-start:1.5rem;scroll-margin-block-start:1rem}
-.page-skills .table-scroll table{min-inline-size:33rem}
-.page-skills .table-scroll tr>:first-child{position:sticky;inset-inline-start:0;min-inline-size:7rem;background:var(--paper);box-shadow:1px 0 0 var(--line)}
-.page-skills .table-scroll thead tr>:first-child{background:var(--soft)}
 :is(.page-stigma,.page-pet-insight) .table-scroll{background:var(--paper)}
 
 
@@ -301,8 +298,6 @@ main{max-width:1088px;margin:auto;padding:1.7rem 1.5rem 0}
   display:flex; flex-wrap:wrap; gap:0 1.15rem; list-style:none; padding:0;
 }
 :is(.page-skills,.page-stigma,.page-gear-chanter) .article-toc a { min-block-size:44px; }
-.page-skills .table-scroll tbody th[scope="row"] { font-weight:700; background:var(--paper); }
-.page-skills .table-scroll tr>:first-child { z-index:1; }
 @media (max-width:40rem) {
   .start-grid { grid-template-columns:minmax(0,1fr); gap:.6rem; }
   .start-card { padding:.7rem .8rem .48rem; }
@@ -320,9 +315,6 @@ main{max-width:1088px;margin:auto;padding:1.7rem 1.5rem 0}
 .preset-reference { margin-block:1.15rem 1.65rem; }
 .preset-reference h2 { scroll-margin-block-start:1rem; }
 .preset-reference .table-scroll { background:var(--paper); }
-.preset-skills table { min-inline-size:33rem; }
-.preset-skills tr>:first-child { position:sticky; inset-inline-start:0; min-inline-size:7rem; box-shadow:1px 0 0 var(--line); }
-.preset-skills tbody th[scope="row"] { background:var(--paper); }
 
 /* 攻略表の補足と目次 */
 .article-toc:has(details) { padding:0; }
@@ -446,4 +438,34 @@ main{max-width:1088px;margin:auto;padding:1.7rem 1.5rem 0}
     .page-heading { margin-bottom:.7rem; }
     .section-switch { margin-bottom:.7rem; }
   }
+}
+
+.skill-grid {
+  container: skills / inline-size;
+  max-block-size: 75vh;
+  background: var(--paper);
+}
+.skill-grid table { min-inline-size: 33rem; border-collapse: separate; border-spacing: 0; }
+.skill-grid :is(th, td) { padding-block: .56rem; text-align: center; vertical-align: middle; }
+.skill-grid tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  text-align: start;
+  background: var(--paper);
+  box-shadow: 1px 0 var(--line);
+  font-weight: 700;
+}
+.skill-grid thead th { position: sticky; inset-block-start: 0; z-index: 1; }
+.skill-grid thead th:first-child { z-index: 2; background: #dce8f3; }
+.skill-grid tbody td:last-child { color: #115753; font-weight: 700; }
+.site-header a:focus-visible { outline: 3px solid var(--gold); outline-offset: -3px; }
+
+@container skills (width < 36rem) {
+  .skill-grid table { min-inline-size: 16rem; }
+  .skill-grid :is(th, td) { padding: .6rem .12rem; line-height: 1.4; }
+  .skill-grid tr > :first-child { padding-inline: .35rem; inline-size: 27%; font-size: .875rem; }
+  .skill-grid thead th { font-size: .8125rem; white-space: nowrap; }
+  .skill-grid thead span { display: block; }
+  .skill-grid tbody td { font-size: 1rem; white-space: nowrap; }
+  .skill-plus { display: none; }
 }
