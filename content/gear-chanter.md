@@ -65,7 +65,7 @@
 
 - 部位ごとの出現候補は[Global版の魂刻印データ](https://wikily.gg/ja/aion-2/enhancement/soul-binding)で照合できます。
 - 4枠のステータス以外に、**主力スキル+1**で必要特化Lvに到達する場合は優先順位が変わります。
-- [PvEとPvPの共通調整基準](/gear/)も参照。
+- [強化・継承の条件](/gear/transfer/)も確認する。
 
 ## PvP兼用ガーダーの具体例
 

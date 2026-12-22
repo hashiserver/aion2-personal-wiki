@@ -655,5 +655,14 @@
     "scope": "遠征・超越のキューブ開封上限と冬イベント期間。",
     "checked_at": "2026-12-11",
     "published_at": "2026-12-03"
+  },
+  "nc-japan-s2-attendance": {
+    "title": "NCジャパン｜シーズン2の出席・クリスマスイベント",
+    "url": "https://prtimes.jp/main/html/rd/p/000003126.000001868.html",
+    "tag": "日本公式",
+    "region": "Asia",
+    "scope": "日本向け開催期間と出席日数",
+    "published_at": "2026-12-17",
+    "checked_at": "2026-12-22"
   }
 }

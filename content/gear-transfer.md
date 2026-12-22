@@ -69,4 +69,4 @@
 
 Global版の攻略では同じ部位の唯一装備同士の継承に、継承石を使うと案内されています。必要素材・成功率・追加枠の扱いは、Asiaのゲーム内プレビューで確認してください。[[source:gear-transfer-global-guide]]
 
-関連：[各職の装備厳選](/gear/)／[チャンターの厳選表](/gear/chanter/)／[IL育成ロードマップ](/progression/)。
+関連：[チャンターの厳選表](/gear/chanter/)／[IL育成ロードマップ](/progression/)。
