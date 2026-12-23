@@ -1,4 +1,4 @@
-{"slug":"gear/chanter","title":"チャンター｜装備オプション厳選","checked_at":"2026-12-21","source_ids":["gear-global-roll-pool","gear-global-vacron-cloak","pve-chanter","asia-arcana-db"]}
+{"slug":"gear/chanter","title":"チャンター｜装備オプション厳選","checked_at":"2026-12-23","source_ids":["gear-global-roll-pool","gear-global-vacron-cloak","pve-chanter","asia-arcana-db"]}
 
 ## 部位別の必須2つと妥協枠
 
@@ -42,7 +42,7 @@
 
 **S2の防具更新順**　移行中は、ヘルム・マントの攻撃力増加＋強打、ショルダーのクリティカル ダメージ増幅、トップスのダメージ増幅、手の戦闘速度、足の移動速度を残す。火力を詰める段階で胴・手・足の完璧と、足りないパッシブLv＋1を狙う。安定・回復寄りは胴・脚の耐性とHP、PvPは状態異常抵抗を優先して2枠目を入れ替える。英雄装備は魂刻印が1行増え、唯一・英雄には同じ調律石を使えるので、近く入れ替える防具の残り枠に高額な調律を重ねる前に上級継承のプレビューを確認する。[部位別の候補](https://wikily.gg/ja/aion-2/enhancement/soul-binding)／[Asia公式](https://aion2.plaync.com/ja-jp/board/update/view?articleId=6b2245005afb139813518255)
 
-**12/23の製作追加前**　英雄ガーダー・ゲートル・ヘルムのレシピが追加予定。これらを更新する予定なら、今の装備の良い2枠を残し、追加の調律は新レシピの素材と継承候補を見てから決める。[Asia公式予告](https://aion2.plaync.com/ja-jp/board/notice/view?articleId=6b24e0f85afb1398135182c5)
+**12/23の継承製作**　ガーダー・ヘルム・ゲートルが追加対象。死んだドラマタの巣で古代の精霊装備を入手したら、製作素材と継承後の能力を確認。戦闘速度・武器ダメージ増幅を失うなら、ガーダーの交換は保留する。[12/23公式パッチ](https://aion2.plaync.com/ja-jp/board/update/view?articleId=6b2b7f80792f576aeb65659f)
 
 [[/tip]]
 

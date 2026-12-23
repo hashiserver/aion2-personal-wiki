@@ -22,7 +22,7 @@ GUIDE_NAV = [
 ]
 SECTION_PAGES = {
     'gear/chanter': [('gear/chanter', '装備・アルカナ厳選'), ('gear/transfer', '強化・継承')],
-    'builds': [('builds', '用途別プリセット'), ('stigma', 'スティグマ5枠'), ('skills', 'スキル特化'), ('titles', '称号')],
+    'builds': [('builds', '用途別プリセット'), ('stigma', 'スティグマ6枠'), ('skills', 'スキル特化'), ('titles', '称号')],
     'daily': [('daily', '日課・週課'), ('events', 'イベント・特典'), ('updates', '更新情報'), ('duty', '任務・指令')],
 }
 BUILD_MODES = {
@@ -30,7 +30,7 @@ BUILD_MODES = {
     'builds/healing': ('回復寄り', '安定・回復寄り', '安定回復寄り'),
     'builds/pvp': ('PvP', 'PvP', 'pvp'),
 }
-BUILD_TOPICS = (('stigma', 'スティグマ5枠'), ('skills', 'スキル特化'), ('titles', '称号'))
+BUILD_TOPICS = (('stigma', 'スティグマ6枠'), ('skills', 'スキル特化'), ('titles', '称号'))
 REFERENCE_NAV = [('', '日課・週課'), ('progression', 'IL育成'), ('duty', '任務・指令'), ('events', 'イベント'), ('gear', '装備厳選'), ('pet-insight', '種族理解度'), ('links', 'リンク集')]
 MARKER = re.compile(r'\[\[source:([a-z0-9-]+)\]\]')
 
