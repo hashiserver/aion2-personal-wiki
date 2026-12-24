@@ -2067,3 +2067,11 @@ footer p {
 .choice-grid a:hover { filter: brightness(1.12); }
 .choice-grid a:active { filter: brightness(.9); }
 .section-switch.preset-switch a, .gear-subnav-links a, .section-nav a { min-height: 48px; }
+
+.stat-calc { background: var(--paper); border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.5rem); }
+.stat-calc h3:first-child { margin-top: 0; }
+.stat-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; }
+.stat-fields label { display: grid; gap: .375rem; font-size: .9rem; color: var(--muted); }
+.stat-fields input { width: 100%; min-width: 0; padding: .65rem; font: inherit; font-size: 1rem; color: var(--ink); background: var(--wash); border: 1px solid var(--line-strong); border-radius: .5rem; }
+.stat-calc output { display: block; margin: 1rem 0; padding: .875rem; background: var(--primary-container); color: var(--on-primary-container); border-radius: .5rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+@media (max-width: 460px) { .stat-fields { grid-template-columns: 1fr; } }

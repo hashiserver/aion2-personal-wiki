@@ -1,0 +1,29 @@
+<section class="stat-calc" aria-label="ステータス換算と戦闘記録の比較">
+  <h3>正確・威力の換算</h3>
+  <p>初期値は指輪の正確6とガーダーの威力25の例です。装備全体の合計値でも計算できます。</p>
+  <div class="stat-fields">
+    <label>正確<input id="precision" type="number" min="0" value="6" required></label>
+    <label>威力<input id="might" type="number" min="0" value="25" required></label>
+  </div>
+  <output id="bonus" for="precision might"></output>
+  <h3>多段ヒットが占める割合</h3>
+  <p>同じ戦闘で追加打のダメージを区別できる場合だけ使います。スキル本来の連続攻撃は含めません。内訳が分からなければ下のDPS比較を使ってください。</p>
+  <div class="stat-fields">
+    <label>自分の総ダメージ<input id="total" type="number" min="1" required></label>
+    <label>うち多段ヒット分<input id="extra" type="number" min="0" required></label>
+  </div>
+  <output id="share" for="total extra"></output>
+  <p>ダメージ割合 ＝ 多段ヒット分 ÷ 総ダメージ × 100%。装備1枠の効果だけを切り分けた値ではありません。</p>
+  <h3>Not Meterの戦闘記録を比較</h3>
+  <p>同じボス・バフ・スキル回しで1枠だけ替え、自分の総ダメージと戦闘秒数を入力します。複数戦ならそれぞれの合計を使います。</p>
+  <div class="stat-fields">
+    <label>変更前の総ダメージ<input id="before-damage" type="number" min="1" required></label>
+    <label>変更前の秒数<input id="before-time" type="number" min="0.01" step="any" required></label>
+    <label>変更後の総ダメージ<input id="after-damage" type="number" min="0" required></label>
+    <label>変更後の秒数<input id="after-time" type="number" min="0.01" step="any" required></label>
+  </div>
+  <output id="comparison" for="before-damage before-time after-damage after-time"></output>
+  <p>DPS ＝ 総ダメージ ÷ 戦闘秒数<br>変化率 ＝（変更後のDPS ÷ 変更前のDPS − 1）× 100%</p>
+  <p>回復や回避で攻撃を止めた時間も結果に影響します。僅差なら何度か測り、同じ傾向になるか確認してください。</p>
+  <noscript>自動計算にはJavaScriptを有効にしてください。</noscript>
+</section>

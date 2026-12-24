@@ -21,7 +21,7 @@ GUIDE_NAV = [
     ('daily', '日課・イベント'),
 ]
 SECTION_PAGES = {
-    'gear/chanter': [('gear/chanter', '装備・アルカナ厳選'), ('gear/transfer', '強化・継承')],
+    'gear/chanter': [('gear/chanter', '装備・アルカナ厳選'), ('gear/stats', 'ステータス解説・計算'), ('gear/transfer', '強化・継承')],
     'builds': [('builds', '用途別プリセット'), ('stigma', 'スティグマ6枠'), ('skills', 'スキル特化'), ('titles', '称号')],
     'daily': [('daily', '日課・週課'), ('events', 'イベント・特典'), ('updates', '更新情報'), ('duty', '任務・指令')],
 }
@@ -252,7 +252,7 @@ def load_guides(content_dir: Path, data_dir: Path) -> list:
     guides = []
     for meta, body in articles:
         slug = meta['slug']
-        if slug.split('/')[0] == 'gear' and slug not in ('gear/chanter', 'gear/transfer'):
+        if slug.split('/')[0] == 'gear' and slug not in ('gear/chanter', 'gear/transfer', 'gear/stats'):
             continue
         if meta.get('layout') == 'guide-home':
             meta['checked_at'] = portal['checked_at']
@@ -333,7 +333,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
     for stale in (output_dir / 'assets').glob('pets.*.js'):
         stale.unlink()
     assets = {}
-    for stem, extension in [('style', 'css'), ('events', 'js')]:
+    for stem, extension in [('style', 'css'), ('events', 'js'), ('stats', 'js')]:
         data = (ROOT / 'assets' / f'{stem}.{extension}').read_bytes()
         name = f'{stem}.{hashlib.sha256(data).hexdigest()[:12]}.{extension}'
         for old in (output_dir / 'assets').glob(f'{stem}.*.{extension}'):
@@ -365,6 +365,9 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
                 body_html = body_html.replace("<!-- character -->", render_choices(profile, slug))
             if layout == 'guide-builds':
                 body_html += render_build_mode(slug, article_bodies)
+        if slug == 'gear/stats':
+            calculator = (ROOT / 'templates/stats.html').read_text(encoding='utf-8')
+            body_html = body_html.replace('<p>[[calculator]]</p>', calculator)
         if layout != 'guide-home':
             body_html = render_choices(profile, slug) + body_html
         body_html = render_tips(body_html)
@@ -395,6 +398,9 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             links = ''.join(f'<li><a href="#{html.escape(anchor, quote=True)}">{re.sub("<[^>]+>", "", title)}</a></li>'
                             for anchor, title in headings)
             toc = '<nav class="article-toc" aria-label="このページの目次"><details><summary>このページの目次</summary><ul>' + links + '</ul></details></nav>'
+        script = 'events' if layout in ('portal', 'events') else None
+        if slug == 'gear/stats':
+            script = 'stats'
         values = {
             'TITLE': html.escape(meta['title']), 'DATE': html.escape(meta['checked_at']),
             'REGION_LABEL': 'Global版・Asia',
@@ -406,7 +412,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
             'PAGE_CLASS': 'page-' + (slug.replace('/', '-') or 'home') + (' page-gear' if slug.startswith('gear/') else ''),
             'ABOUT': relative_link(slug, 'sources'),
             'PAGE_SCRIPTS': (
-                f'<script defer src="/assets/{assets["events"]}"></script>' if layout in ('portal', 'events') else ''
+                f'<script defer src="/assets/{assets[script]}"></script>' if script else ''
             ),
         }
         page = template
