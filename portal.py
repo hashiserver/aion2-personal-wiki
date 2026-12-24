@@ -222,9 +222,36 @@ def render_events(data, sources, declared_ids):
                '</ul>' if notices else '') + '</section>')
 
 
+def render_gear_review(profile):
+    review = profile.get('gear_review')
+    if not review or review['at'] != profile['history'][-1]['at']:
+        return ''
+    parts = ['<section class="choices" aria-label="装備とアルカナの診断">',
+             '<strong>装備とアルカナの診断｜PvE</strong>',
+             f'<p>Not Meter {escape(review["at"])} 時点。調律前にゲーム内の候補を確認し、'
+             '主力がLv.16・20を下回る変更は保留してください。</p>']
+    for category, items in review['groups'].items():
+        for group in ('変更候補', '維持', '保留'):
+            cards = []
+            for slot, status, action, reason, *values in items:
+                bucket = status if status in ('維持', '保留') else '変更候補'
+                if bucket != group:
+                    continue
+                current = f'<details><summary>現在の付与</summary>{escape(values[0])}</details>' if values else ''
+                cards.append(f'<div><small>{escape(slot)} · {escape(status)}</small>'
+                             f'<strong>{escape(action)}</strong><span>{escape(reason)}</span>{current}</div>')
+            if cards:
+                opened = ' open' if group == '変更候補' else ''
+                parts.append(f'<details class="guide-note"{opened}><summary>{escape(category)} · {group}（{len(cards)}）</summary>'
+                             f'<div class="choice-grid">{"".join(cards)}</div></details>')
+    return ''.join(parts) + '</section>'
+
+
 def render_choices(profile, slug):
     if not profile or 'recommendations' not in profile:
         return ''
+    if slug == 'gear/chanter' and (review := render_gear_review(profile)):
+        return review
     topics = {
         '': ('dps', 'gear', 'healing'),
         'gear': ('gear',), 'gear/chanter': ('gear',),
