@@ -10,19 +10,19 @@ import shutil
 from urllib.parse import urlsplit, urlunsplit
 
 import markdown2
-from portal import render_portal, render_links, render_events, render_choices
+from portal import render_portal, render_links, render_events, render_gear_review
 
 ROOT = Path(__file__).resolve().parent
 GUIDE_NAV = [
     ('gear/chanter', '装備'),
     ('builds', 'ビルド'),
     ('pet-insight', '種族理解度'),
-    ('exchanges', '交換優先'),
-    ('daily', '日課・イベント'),
+    ('exchanges', '交換'),
+    ('daily', '日課'),
 ]
 SECTION_PAGES = {
-    'gear/chanter': [('gear/chanter', '装備・アルカナ厳選'), ('gear/stats', 'ステータス解説・計算'), ('gear/transfer', '強化・継承')],
-    'builds': [('builds', '用途別プリセット'), ('stigma', 'スティグマ6枠'), ('skills', 'スキル特化'), ('titles', '称号')],
+    'gear/chanter': [('gear/chanter', '装備'), ('gear/arcana', 'アルカナ'), ('gear/stats', '解説・計算'), ('gear/transfer', '強化・継承')],
+    'builds': [('builds', '構成'), ('skills', 'スキル'), ('stigma', 'スティグマ'), ('titles', '称号')],
     'daily': [('daily', '日課・週課'), ('events', 'イベント・特典'), ('updates', '更新情報'), ('duty', '任務・指令')],
 }
 BUILD_MODES = {
@@ -50,6 +50,8 @@ def relative_link(slug: str, target: str) -> str:
 
 
 def canonical_link(slug: str, ref: str, known_slugs: set[str]) -> str:
+    if ref == '/gear/chanter/#アルカナ厳選':
+        return '/gear/arcana/'
     url = urlsplit(ref)
     if url.scheme or url.netloc or not url.path:
         return ref
@@ -227,18 +229,28 @@ def render_build_mode(slug: str, articles: dict[str, str]) -> str:
             raise ValueError(f'Missing build section: {topic}/{heading}')
         content = re.split(r'^## ', articles[topic][start.end():], maxsplit=1, flags=re.MULTILINE)[0].strip()
         if topic == 'titles':
-            content = content.removesuffix('[用途別ビルドへ戻る](/builds/)').rstrip()
-        rendered = str(markdown2.markdown(content, extras=['tables'], safe_mode='escape'))
-        if topic == 'stigma':
-            rendered = re.sub(r'<td>([^<]+)</td>', lambda cell: cell[0].replace('／', '<br>'), rendered)
-        for target, _ in BUILD_TOPICS:
-            rendered = rendered.replace(f'href="/{target}/#{anchor}"', f'href="#preset-{target}"')
-        rendered = render_tables(rendered, False, skills=topic == 'skills')
-        note = '<p>装備とアルカナ補正を含めた合計Lvで選びます。</p>' if topic == 'skills' else ''
-        sections.append(f'<section class="preset-reference preset-{topic}" aria-labelledby="preset-{topic}">'
-                        f'<h2 id="preset-{topic}">{label}</h2>{note}{rendered}'
-                        f'<p><a href="/{topic}/#{anchor}">{label}の個別ページ</a></p></section>')
+            names = re.findall(r'^\| [^|]+ \| ([^|]+) \|', content, re.MULTILINE)[2:]
+            summary = ' ／ '.join(names)
+        else:
+            summary = content.split('\n\n', 1)[0]
+        rendered = markdown2.markdown(summary, safe_mode='escape')
+        sections.append(f'<section class="kit-section"><h2 id="preset-{topic}">'
+                        f'<a href="/{topic}/#{anchor}">{label} →</a></h2>{rendered}</section>')
     return ''.join(sections)
+
+
+def fold_sections(body, slug):
+    """Keep link targets inside details so fragment navigation reveals the section."""
+    intro, *sections = re.split(r'(?=<h2 id=")', body)
+    parts = [intro]
+    for section in sections:
+        heading, content = section.split('</h2>', 1)
+        anchor, label = heading.removeprefix('<h2 id="').split('">', 1)
+        expanded = label == 'DPS' and slug in ('skills', 'stigma', 'titles')
+        opened = ' open' if expanded else ''
+        parts.append(f'<details class="wiki-fold" name="guide-sections"{opened}><summary><h2>{label}</h2></summary>'
+                     f'<div class="fold-body" id="{anchor}">{content}</div></details>')
+    return ''.join(parts)
 
 
 def load_guides(content_dir: Path, data_dir: Path) -> list:
@@ -252,7 +264,7 @@ def load_guides(content_dir: Path, data_dir: Path) -> list:
     guides = []
     for meta, body in articles:
         slug = meta['slug']
-        if slug.split('/')[0] == 'gear' and slug not in ('gear/chanter', 'gear/transfer', 'gear/stats'):
+        if slug.split('/')[0] == 'gear' and slug not in ('gear/chanter', 'gear/arcana', 'gear/transfer', 'gear/stats'):
             continue
         if meta.get('layout') == 'guide-home':
             meta['checked_at'] = portal['checked_at']
@@ -361,17 +373,19 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
         if layout in ('guide-home', 'guide-builds'):
             partial = 'home.html' if layout == 'guide-home' else 'builds.html'
             body_html += (ROOT / 'templates' / partial).read_text(encoding='utf-8')
-            if layout == "guide-home":
-                body_html = body_html.replace("<!-- character -->", render_choices(profile, slug))
             if layout == 'guide-builds':
                 body_html += render_build_mode(slug, article_bodies)
         if slug == 'gear/stats':
             calculator = (ROOT / 'templates/stats.html').read_text(encoding='utf-8')
             body_html = body_html.replace('<p>[[calculator]]</p>', calculator)
-        if layout != 'guide-home':
-            body_html = render_choices(profile, slug) + body_html
         body_html = render_tips(body_html)
         body_html = MARKER.sub(lambda m: f'<a class="tag source-tag" href="#source-{m[1]}" title="{html.escape(sources[m[1]]["region"] + " / " + sources[m[1]]["scope"], quote=True)}">{html.escape(sources[m[1]]["tag"])}</a>', body_html)
+        compact = slug in ('gear/chanter', 'gear/arcana', 'skills', 'stigma', 'titles')
+        if compact:
+            body_html = fold_sections(body_html, slug)
+        if slug in ('gear/chanter', 'gear/arcana') and profile:
+            category = '装備' if slug == 'gear/chanter' else 'アルカナ'
+            body_html = render_gear_review(profile, category) + body_html
         if is_portal:
             portal_data = json.loads((sources_path.parent / 'portal.json').read_text(encoding='utf-8'))
             renderer = {'portal': render_portal, 'resources': render_links, 'events': render_events}[layout]
@@ -394,7 +408,7 @@ def build_site(content_dir: Path, sources_path: Path, output_dir: Path) -> None:
                 body_html = body_html + rendered
         headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', body_html)
         toc = ''
-        if len(headings) >= 3 and not is_portal and layout not in ('guide-home', 'guide-builds'):
+        if len(headings) >= 3 and not compact and not is_portal and layout not in ('guide-home', 'guide-builds'):
             links = ''.join(f'<li><a href="#{html.escape(anchor, quote=True)}">{re.sub("<[^>]+>", "", title)}</a></li>'
                             for anchor, title in headings)
             toc = '<nav class="article-toc" aria-label="このページの目次"><details><summary>このページの目次</summary><ul>' + links + '</ul></details></nav>'

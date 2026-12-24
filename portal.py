@@ -222,57 +222,27 @@ def render_events(data, sources, declared_ids):
                '</ul>' if notices else '') + '</section>')
 
 
-def render_gear_review(profile):
+def render_gear_review(profile, category):
     review = profile.get('gear_review')
     if not review or review['at'] != profile['history'][-1]['at']:
         return ''
-    parts = ['<section class="choices" aria-label="装備とアルカナの診断">',
-             '<strong>装備とアルカナの診断｜PvE</strong>',
-             f'<p>Not Meter {escape(review["at"])} 時点。調律前にゲーム内の候補を確認し、'
-             '主力がLv.16・20を下回る変更は保留してください。</p>']
-    for category, items in review['groups'].items():
-        for group in ('変更候補', '維持', '保留'):
-            cards = []
-            for slot, status, action, reason, *values in items:
-                bucket = status if status in ('維持', '保留') else '変更候補'
-                if bucket != group:
-                    continue
-                current = f'<details><summary>現在の付与</summary>{escape(values[0])}</details>' if values else ''
-                cards.append(f'<div><small>{escape(slot)} · {escape(status)}</small>'
-                             f'<strong>{escape(action)}</strong><span>{escape(reason)}</span>{current}</div>')
-            if cards:
-                opened = ' open' if group == '変更候補' else ''
-                parts.append(f'<details class="guide-note"{opened}><summary>{escape(category)} · {group}（{len(cards)}）</summary>'
-                             f'<div class="choice-grid">{"".join(cards)}</div></details>')
-    return ''.join(parts) + '</section>'
-
-
-def render_choices(profile, slug):
-    if not profile or 'recommendations' not in profile:
-        return ''
-    if slug == 'gear/chanter' and (review := render_gear_review(profile)):
-        return review
-    topics = {
-        '': ('dps', 'gear', 'healing'),
-        'gear': ('gear',), 'gear/chanter': ('gear',),
-        'skills': ('dps', 'healing'), 'builds': ('dps',),
-        'builds/healing': ('healing',), 'stigma': ('stigma',),
-    }
-    guides = {
-        'dps': ('PvE火力', '/builds/'),
-        'gear': ('装備厳選', '/gear/chanter/'),
-        'healing': ('クレリック不在時', '/builds/healing/'),
-        'stigma': ('スティグマ', '/stigma/'),
-    }
-    cards = []
-    for topic in topics.get(slug, ()):
-        label, path = guides[topic]
-        steps = profile['recommendations'].get(topic, [])
-        for title, note in steps if slug else steps[:1]:
-            link = '' if slug else f'<a href="{path}">詳しい手順 →</a>'
-            cards.append(f'<div><small>{label}</small><strong>{escape(title)}</strong>'
-                         f'<span>{escape(note)}</span>{link}</div>')
-    if not cards:
-        return ''
-    return (f'<section class="choices" aria-label="次の育成方針">'
-            f'<strong>次の育成方針</strong><div class="choice-grid">{"".join(cards)}</div></section>')
+    groups = {'変更候補': [], '維持': [], '保留': []}
+    for slot, status, action, reason, *values in review['groups'][category]:
+        group = status if status in groups else '変更候補'
+        current = f'<p>現在　{escape(values[0])}</p>' if values else ''
+        priority = '<em>優先</em>' if status == '優先変更' else ''
+        groups[group].append(
+            f'<details class="review-row"><summary><b>{escape(slot)}</b>'
+            f'<span>{priority}{escape(action)}</span></summary>'
+            f'<div>{current}<p>{escape(reason)}</p></div></details>')
+    parts = [f'<p class="review-meta">PvE · Not Meter {escape(review["at"])}</p>']
+    for group, rows in groups.items():
+        if not rows:
+            continue
+        label = f'{group}（{len(rows)}）'
+        content = ''.join(rows)
+        if group == '変更候補':
+            parts.append(f'<section class="review-main"><h2>{label}</h2>{content}</section>')
+        else:
+            parts.append(f'<details class="wiki-fold"><summary>{label}</summary>{content}</details>')
+    return ''.join(parts)
