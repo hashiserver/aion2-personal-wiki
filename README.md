@@ -53,6 +53,8 @@ Astroは将来の静的生成・コンポーネント管理の候補です。現
 
 `data/portal.json`：日課・週課・イベント・外部リンク。`data/updates.json`：チャンター各ガイドの最新セクション更新。`content/progression.md`：IL解放と進行のロードマップ。`content/`：見出しと補足。`data/sources.json`：出典のURL・対象版・確認日。
 
+個人装備を更新するときは、NotMeterの表示時刻で `data/portal.json` の `character.history` にCPとILを追記し、同じ時刻の `gear_review` を更新します。装備・アルカナごとに装着品、維持する効果、変更候補を確認し、採用例や代替案はTipsに記録します。共有スキルは `skills_at` で時刻を記録し、主力のLvや特化が変わる場合は装備の判断も見直します。
+
 イベントの `starts_on` と `ends_on` はJSTの日付です。正確な時刻が確認できた場合は、オフセット付きISO 8601の `starts_at` と `ends_at` を指定します。日付だけの場合、当日は「公式で確認」と表示します。各イベントの `coverage` は、Asia向けは `asia`、Asiaを含む全リージョン共通は `global-all` を指定します。Asiaに適用される告知と時刻を出典で照合できたものを掲載します。
 
 ## 公開設定

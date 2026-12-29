@@ -177,19 +177,20 @@ class BuildTests(unittest.TestCase):
         for slug, name in expected.items():
             with self.subTest(klass=slug):
                 meta = json.loads((ROOT / f'content/gear-{slug}.md').read_text(encoding='utf-8').splitlines()[0])
-                self.assertEqual(meta['title'], name + '｜装備オプション厳選')
+                self.assertEqual(meta['title'], '装備オプション' if slug == 'chanter' else name + '｜装備オプション厳選')
         overview = (ROOT / 'content/gear.md').read_text(encoding='utf-8')
         for slug, name in expected.items():
             self.assertIn(f'[{name}](/gear/{slug}/)', overview)
 
     def test_chanter_asia_table_preserves_all_thirteen_slots(self):
-        slots = ['武器（ワンド）', 'ガーダー', 'ヘルム', 'ショルダー', 'トップス',
-                 'ボトムス', 'グローブ', 'シューズ', 'ネックレス',
-                 'イヤリング×2', 'リング×2', 'マント', 'ブレスレット']
         data = (ROOT / 'content/gear-chanter.md').read_text(encoding='utf-8')
-        table = data.split('| 部位 | 先に狙う2枠 | 火力・使い勝手 | 命中・耐久・PvP |', 1)[1].split('\n\n', 1)[0].split('\n', 2)[-1]
-        self.assertEqual(re.findall(r'^\| ([^|]+?) \|', table, re.MULTILINE), slots)
-        rows = [line.strip('| ').split(' | ') for line in table.splitlines() if line.startswith('| ')]
+        armor = data.split('| 部位 | まず残す | 次の2枠 | 4枠目 |', 1)[1].split('\n\n', 1)[0]
+        other = data.split('| 部位 | 先に狙う2枠 | 火力・使い勝手 | 命中・耐久・PvP |', 1)[1].split('\n\n', 1)[0]
+        armor_slots = ['頭', '肩', '胴', '脚', '手', '足', 'マント']
+        other_slots = ['武器（ワンド）', 'ガーダー', 'ネックレス', 'イヤリング×2', 'リング×2', 'ブレスレット']
+        self.assertEqual(re.findall(r'^\| ([^|]+?) \|', armor, re.MULTILINE)[1:], armor_slots)
+        rows = [line.strip('| ').split(' | ') for line in other.splitlines() if line.startswith('| ')][1:]
+        self.assertEqual([row[0] for row in rows], other_slots)
         for part, required, offense, utility in rows:
             if part == 'ブレスレット':
                 continue
@@ -197,7 +198,7 @@ class BuildTests(unittest.TestCase):
                 options = set((offense + '／' + utility).split('／'))
                 self.assertGreaterEqual(len(options), 3)
                 self.assertTrue(options.isdisjoint(required.strip('*').split('・')))
-        self.assertIn('候補から2つ', data)
+        self.assertIn('3枠なら左から3つ', data)
         self.assertNotIn('残り1つ目', data)
         for guide in (ROOT / 'content').glob('gear-*.md'):
             self.assertNotIn('| 部位 | ① | ② | ③ | ④ |', guide.read_text(encoding='utf-8'))
