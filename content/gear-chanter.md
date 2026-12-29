@@ -1,14 +1,8 @@
-{"slug":"gear/chanter","title":"装備オプション","checked_at":"2026-12-24","source_ids":["gear-global-roll-pool","gear-global-vacron-cloak"]}
-
-[[tip:Global上位PvEで採用されている効果]]
-
-GamersTogetherの12/29集計では、上位チャンター786人のスキル付与で風の約束が頭75%、肩77%、胴76%、マント71%。攻撃準備や衝撃的中も多く採用されています。自分の装備では、狙うボスでの命中と、攻撃準備・衝撃的中の合計Lvを確かめてから交換します。[GlobalのPvE装備集計](https://aion2.gamerstogether.cz/en/soul-bind/chanter/)／[風の約束の効果](https://aion2.gaming.tools/ja/skills/18800000)
-
-[[/tip]]
+{"slug":"gear/chanter","title":"装備オプション","checked_at":"2026-12-29","source_ids":["gear-global-roll-pool","gear-global-vacron-cloak"]}
 
 ## 防具の優先順（PvE）
 
-**3枠なら左から3つ。4枠目は右端を追加。** すでに風の約束や攻撃準備があれば残し、不要な枠から替えます。
+**3枠なら左から3つ。4枠目は右端を追加。** PvE用の出発点で、採用率の順位ではありません。すでに風の約束や攻撃準備があれば残し、合計Lvと不要な枠を確認してから替えます。
 
 | 部位 | まず残す | 次の2枠 | 4枠目 |
 | --- | --- | --- | --- |
@@ -22,17 +16,20 @@ GamersTogetherの12/29集計では、上位チャンター786人のスキル付�
 
 5枠以上は表にない風の約束・攻撃準備・衝撃的中から補います。手で命中が必要なら維持。調律する装備の候補と固定枠をゲーム内で確認してください。[[source:gear-global-roll-pool]]
 
-[[tip:Asiaの4枠防具26点と選び方]]
+[[tip:Asia上位8人の実装備と4枠の選び方]]
 
-[AION2Index](https://aion2index.com/classes/chanter)でクラス順位が100位以内と表示されたAsiaの5人を抽出。頭・肩・胴・脚・手・足・マントのうち、実際の付与が4枠のものだけを集計しました。韓国由来の推奨率は除外しています。
+12/29に[AION2IndexのAsiaランキング](https://aion2index.com/rankings?region=as)と各装備の「Your lines」を確認。Asiaのチャンター8人（表示クラス順位100位以内）の頭・肩・胴・脚・手・足・マント計55点を集計しました。1人の足は付与一覧が表示されないため除外。用途は不明です。サイトの推奨率・調律推奨は韓国データ由来なので集計に含めません。
 
-- 肩3点すべてにクリティカル ダメージ増幅、胴3点すべてにダメージ増幅。
-- 手4点すべてに戦闘速度、うち3点に風の約束。足5点すべてに移動速度。
-- 風の約束9点、攻撃準備8点、両方付き3点。完璧と風の約束を併用した手と胴もあります。
+| 効果 | 全55点 | 4枠の16点 |
+| --- | ---: | ---: |
+| 風の約束 | 28/55 | 4/16 |
+| 攻撃準備 | 25/55 | 5/16 |
+| 衝撃的中 | 11/55 | 2/16 |
+| 完璧 | 14/55 | 3/16 |
 
-用途は不明です。表は実例と[チャンターのPvEガイド](https://loyd.gg/en/guides/chanter)を参考にした育成案です。各部位での同時付与や、＋1による火力差は未検証です。
+肩8/8点にクリティカル ダメージ増幅、胴8/8点にダメージ増幅、手8/8点に戦闘速度、足7/7点に移動速度。手は風の約束・完璧がそれぞれ6/8点（4枠では各2/3点）。枠数、用途、スキル合計Lvが異なる少数の実例のため、どちらがより高火力かは採用数だけでは断定できません。[風の約束の効果](https://aion2.gaming.tools/ja/skills/18800000)
 
-参照した装備　[고](https://aion2index.com/c/as/ariel/%EA%B3%A0/upgrades)・[신비](https://aion2index.com/c/as/hadala/%EC%8B%A0%EB%B9%84/upgrades)・[ゆきまい](https://aion2index.com/c/as/israphel/%E3%82%86%E3%81%8D%E3%81%BE%E3%81%84/upgrades)・[水郷華](https://aion2index.com/c/as/lumiel/%E6%B0%B4%E9%83%B7%E8%8F%AF/upgrades)・[一般的な20レベル無敗](https://aion2index.com/c/as/lumiel/%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA20%E3%83%AC%E3%83%99%E3%83%AB%E7%84%A1%E6%95%97/upgrades)
+参照した装備：[고](https://aion2index.com/c/as/ariel/%EA%B3%A0/upgrades)・[신비](https://aion2index.com/c/as/hadala/%EC%8B%A0%EB%B9%84/upgrades)・[水郷華](https://aion2index.com/c/as/lumiel/%E6%B0%B4%E9%83%B7%E8%8F%AF/upgrades)・[一般的な20レベル無敗](https://aion2index.com/c/as/lumiel/%E4%B8%80%E8%88%AC%E7%9A%84%E3%81%AA20%E3%83%AC%E3%83%99%E3%83%AB%E7%84%A1%E6%95%97/upgrades)・[芥末丶](https://aion2index.com/c/as/israphel/%E8%8A%A5%E6%9C%AB%E4%B8%B6/upgrades)・[LaiLai](https://aion2index.com/c/as/triniel/LaiLai/upgrades)・[無痕](https://aion2index.com/c/as/hadala/%E7%84%A1%E7%97%95/upgrades)・[JokeBOT](https://aion2index.com/c/as/zikel/JokeBOT/upgrades)
 
 [[/tip]]
 
@@ -51,7 +48,7 @@ GamersTogetherの12/29集計では、上位チャンター786人のスキル付�
 
 **ガーダーはボス戦で何が足りないかで選びます。** 4枠なら優先2枠に威力とダメージ増幅を追加。5枠なら多段ヒット的中も残します。攻撃が外れるなら命中、クリティカルも補いたいなら正確を比較します。対人で妨害を重視するときは状態異常的中を残します。
 
-**スキルLv＋1が候補に出る装備**は別に判断。岩撃砕や、構成に合う主力スキルが合計Lv16・20に届くなら、付かない別装備の妥協効果より優先を検討します。[Globalの採用傾向](https://shugo.gg/builds/chanter)はPvE・PvP混合の参考で、この表の順位は用途別の採用率ではありません。
+**スキルLv＋1が候補に出る装備**は別に判断。岩撃砕や、構成に合う主力スキルが合計Lv16・20に届くなら、付かない別装備の妥協効果より優先を検討します。この表はAsiaの実装備と効果を基にした育成案で、用途別の採用率ではありません。
 
 マントの「完璧」は通常抽選・バクロンのマントでは確認されていません。[[source:gear-global-vacron-cloak]]
 
@@ -75,6 +72,6 @@ GamersTogetherの12/29集計では、上位チャンター786人のスキル付�
 
 ## PvP兼用
 
-拘束が気になる場合は胴・手・足の状態異常抵抗を優先。ガーダーは状態異常的中を残します。[用途別の集計](https://aion2.gamerstogether.cz/en/soul-bind/chanter/)
+拘束が気になる場合は胴・手・足の状態異常抵抗を優先。ガーダーは状態異常的中を残します。
 
 
