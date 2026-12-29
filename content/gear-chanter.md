@@ -1,5 +1,11 @@
 {"slug":"gear/chanter","title":"装備オプション","checked_at":"2026-12-24","source_ids":["gear-global-roll-pool","gear-global-vacron-cloak"]}
 
+[[tip:Global上位PvEで採用されている効果]]
+
+GamersTogetherの12/29集計では、上位チャンター786人のスキル付与で風の約束が頭75%、肩77%、胴76%、マント71%。攻撃準備や衝撃的中も多く採用されています。自分の装備では、狙うボスでの命中と、攻撃準備・衝撃的中の合計Lvを確かめてから交換します。[GlobalのPvE装備集計](https://aion2.gamerstogether.cz/en/soul-bind/chanter/)／[風の約束の効果](https://aion2.gaming.tools/ja/skills/18800000)
+
+[[/tip]]
+
 ## 防具の優先順（PvE）
 
 **3枠なら左から3つ。4枠目は右端を追加。** すでに風の約束や攻撃準備があれば残し、不要な枠から替えます。
@@ -14,7 +20,7 @@
 | 足 | 移動速度 | 風の約束・衝撃的中 | クリティカル |
 | マント | 強打 | 攻撃力増加・攻撃準備 | 風の約束 |
 
-5枠以上は表にない風の約束・攻撃準備・衝撃的中から補います。手で命中が必要なら維持。調律前に候補と固定枠を確認してください。[[source:gear-global-roll-pool]]
+5枠以上は表にない風の約束・攻撃準備・衝撃的中から補います。手で命中が必要なら維持。調律する装備の候補と固定枠をゲーム内で確認してください。[[source:gear-global-roll-pool]]
 
 [[tip:Asiaの4枠防具26点と選び方]]
 

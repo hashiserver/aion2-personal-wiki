@@ -226,23 +226,44 @@ def render_gear_review(profile, category):
     review = profile.get('gear_review')
     if not review or review['at'] != profile['history'][-1]['at']:
         return ''
-    groups = {'変更候補': [], '維持': [], '保留': []}
-    for slot, status, action, reason, *values in review['groups'][category]:
-        group = status if status in groups else '変更候補'
-        current = f'<p>現在　{escape(values[0])}</p>' if values else ''
-        priority = '<em>優先</em>' if status == '優先変更' else ''
-        groups[group].append(
-            f'<details class="review-row"><summary><b>{escape(slot)}</b>'
-            f'<span>{priority}{escape(action)}</span></summary>'
-            f'<div>{current}<p>{escape(reason)}</p></div></details>')
-    parts = [f'<p class="review-meta">PvE · Not Meter {escape(review["at"])}</p>']
-    for group, rows in groups.items():
-        if not rows:
-            continue
-        label = f'{group}（{len(rows)}）'
-        content = ''.join(rows)
-        if group == '変更候補':
-            parts.append(f'<section class="review-main"><h2>{label}</h2>{content}</section>')
-        else:
-            parts.append(f'<details class="wiki-fold"><summary>{label}</summary>{content}</details>')
+    snapshot = profile['history'][-1]
+    profile_url = escape(profile['url'], quote=True)
+    name = escape(profile['name'])
+    title = f'{name}の{escape(category)}'
+    parts = [
+        f'<section class="gear-review" aria-label="{title}"><h2>{title}</h2>',
+        f'<p class="review-meta">{escape(profile["server"])} · PvE · '
+        f'{snapshot["cp"]:,} CP · IL {snapshot["il"]:,}<br>'
+        f'<a href="{profile_url}">NotMeterの公開プロフィール</a> '
+        f'{escape(snapshot["at"])} JST</p>',
+    ]
+    if note := review.get('note'):
+        parts.append(f'<p class="review-meta">{escape(note)}</p>')
+    if skills_at := profile.get('skills_at'):
+        skills = '・'.join(f'{skill}Lv{profile["skills"][skill][0]}'
+                         for skill in ('岩撃砕', '回転撃', '撃破砕', '百裂撃'))
+        parts.append(f'<p class="review-meta">共有PvE {escape(skills_at)} JST · {skills}</p>')
+    parts.append(f'<p>{escape(review["overview"][category])}</p>')
+
+    for label, rows in review['groups'][category].items():
+        parts.append(f'<h3>{escape(label)}（{len(rows)}）</h3><ul class="review-list" role="list">')
+        for row in rows:
+            parts.append(
+                f'<li class="review-item"><h4>{escape(row["slot"])}'
+                f'<span>{escape(row["item"])}</span></h4>'
+                '<dl class="review-options">'
+                f'<div><dt>維持</dt><dd>{escape(row["keep"])}</dd></div>'
+                f'<div><dt>変更候補</dt><dd>{escape(row["change"])}</dd></div></dl>')
+            if tip := row.get('tip'):
+                parts.append('<details class="review-tip"><summary>Tips・選び方</summary>'
+                             f'<p>{escape(tip)}</p></details>')
+            parts.append('</li>')
+        parts.append('</ul>')
+
+    if category == '装備':
+        loadout = profile.get('details', {}).get('翼・搭乗・称号', [])
+        if loadout:
+            extras = ''.join(f'<li>{escape(item)}</li>' for item in loadout)
+            parts.append(f'<h3>翼・搭乗・称号</h3><ul>{extras}</ul>')
+    parts.append('</section>')
     return ''.join(parts)
