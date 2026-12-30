@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23",
+  "checked_at": "2026-12-30",
   "events": [
     {
       "id": "winter-blessing",
@@ -329,9 +329,23 @@
       "source_id": "reward-ordeal"
     },
     {
-      "title": "アビスの利用時間",
+      "title": "アビス下層の利用時間",
       "description": "基本週7時間。週間APと滞在時間を確認。",
       "source_id": "official-abyss"
+    },
+    {
+      "title": "アビス中層",
+      "summary": "基本週1時間。中層の指令書と残り時間を確認。",
+      "description": "Global告知では専用石1個で1時間延長。商店の購入枠はサーバーごとに週6個。Asiaの攻城戦とボス時刻はゲーム内で確認。",
+      "source_id": "global-patch-2026-12-30"
+    },
+    {
+      "title": "アビス・アウトランド",
+      "summary": "コインの獲得上限は水曜リセット。",
+      "description": "Lv45・IL1,000以上のソロ対人戦。生存順位でコインを獲得。シャードの購入上限は週ごとの累計。",
+      "source_id": "global-patch-2026-12-30",
+      "detail_url": "/exchanges/",
+      "detail_label": "交換上限を見る"
     },
     {
       "title": "シーズン・イベントの週枠",
@@ -374,6 +388,11 @@
     }
   ],
   "exchanges": [
+    {
+      "title": "アウトランド｜専用コイン",
+      "description": "集中防御をLv15にするなら、シャードの不足分を先に交換。",
+      "source_id": "global-patch-2026-12-30"
+    },
     {
       "title": "フェスタ商店｜百年人参の証",
       "description": "ディーヴァニオン結晶・スティグマ シャードが候補。必要な配分と購入済みの段階を確認。",

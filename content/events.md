@@ -1,6 +1,6 @@
 {"slug":"events","title":"イベント","checked_at":"2026-12-11","source_ids":["global-patch-2026-11-18-official","global-patch-2026-11-18-jp","pet-shop-award-coupon","global-patch-2026-11-11-official","global-maintenance-2026-11-11-official","global-patch-2026-11-04-official","global-maintenance-2026-11-04-official","halloween-official","attendance-official","launch-rewards-current","asia-pass-2026-10-28","global-matchmaking-2026-11-11-official","asia-patch-2026-11-04-check","japan-winter-2026-12-02"],"layout":"events"}
 
-[新しい育成情報と公式出典のまとめ](/updates/)
+[12/30 新年支援箱・出席・アビス増量のGlobal告知](/updates/)。Asiaの期限はゲーム内で確認。
 
 ## 11/18 アップデート
 

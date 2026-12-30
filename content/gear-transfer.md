@@ -1,4 +1,14 @@
-{"slug":"gear/transfer","title":"装備強化・継承：良オプションを残す手順","checked_at":"2026-11-19","source_ids":["gear-transfer-global-guide","gear-transfer-jp-cost","gear-transfer-jp-soul","gear-transfer-global-cost-calculator","gear-global-roll-pool"]}
+{"slug":"gear/transfer","title":"装備強化・継承：良オプションを残す手順","checked_at":"2026-12-30","source_ids":["gear-transfer-global-guide","gear-transfer-jp-cost","gear-transfer-jp-soul","gear-transfer-global-cost-calculator","gear-global-roll-pool"]}
+
+[[tip:12/30 古代の精霊装備への継承を戻したい場合]]
+
+12/30更新前に対象の龍帝製作装備から古代の精霊装備に継承した場合は、[公式の復旧案内](https://steamcommunity.com/app/3393110/announcements/)を確認。Asiaでの受付可否はサポートで確認してください。
+
+**復旧すると現在の継承先は削除**され、継承前のランダム効果付き製作装備と素材の古代の精霊装備が戻ります。維持するなら申請不要です。
+
+希望する場合はサーバー名・キャラ名・継承元と継承先の装備名と部位を添えて個別に問い合わせます。
+
+[[/tip]]
 
 **結論：同じ部位の低ILの唯一（金）装備に良い通常の魂刻印が付いていれば、そこを継承元として強化し、上位の唯一装備に移すことができます。** 一方、良い魂刻印が付いているのが**上位の継承先**なら、普通に継承するとその良い効果が置き換わるため要注意です。[[source:gear-transfer-jp-soul]][[source:gear-transfer-global-guide]]
 
